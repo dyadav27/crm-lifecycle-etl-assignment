@@ -18,6 +18,10 @@ STAGES = {"Support escalation", "Renewal due", "New customer", "Active customer"
           "MQL", "Subscriber"}
 
 
+def queue_filename(team):
+    return team.lower().replace(" ", "_") + ".csv"
+
+
 def validate_rules(rules):
     expected = NUMERIC | {"version", "weights", "policy"}
     if not isinstance(rules, dict) or set(rules) != expected:
@@ -43,11 +47,11 @@ def validate_rules(rules):
         raise ValueError("Invalid routing stages")
     fixed = {"Support escalation": "Service", "Renewal due": "Renewals",
              "Suppressed": "Marketing Nurture"}
+    general_teams = [t for t in TEAMS if t not in ("Service", "Renewals")] + ["Sales"]
     for stage, entry in policy.items():
         if not isinstance(entry, dict) or set(entry) != {"team", "action"}:
             raise ValueError(f"Invalid policy for {stage}")
-        allowed = ([fixed[stage]] if stage in fixed else
-                   [t for t in TEAMS if t not in ("Service", "Renewals")] + ["Sales"])
+        allowed = [fixed[stage]] if stage in fixed else general_teams
         if (entry["team"] not in allowed or not isinstance(entry["action"], str)
                 or not entry["action"].strip()):
             raise ValueError(f"Invalid owner or action for {stage}")
@@ -136,6 +140,7 @@ def select_stage(status, score, idle, urgent, renewal, age, expired, deal, lost,
     if score >= rules["mql"]:
         return "MQL", 2, f"Engagement score {score}"
     return "Subscriber", 4, f"Engagement score {score}"
+
 
 def route(status, size, score, idle, urgent, renewal, age, expired, deal, lost, rules=RULES):
     stage, priority, reason = select_stage(status, score, idle, urgent, renewal,

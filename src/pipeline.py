@@ -4,13 +4,14 @@ import json
 import sqlite3
 from collections import Counter
 from hashlib import sha256
+from io import BytesIO, TextIOWrapper
 from datetime import date
 from pathlib import Path
-from .publication import publication
 
+from .publication import publication
 from .scoring_analysis import compare
 from .evaluation import evaluate, exceptions
-from .rules import RULES, TEAMS, classify, clean, validate_rules
+from .rules import RULES, TEAMS, classify, clean, queue_filename, validate_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,16 +26,21 @@ SCHEMA = {
 
 
 def extract(folder, today, rules):
+    digest = sha256()
     counts = {}
     tables, columns, aliases, rejects = {}, {}, {}, []
     for name, schema in SCHEMA.items():
         rows, seen = [], set()
         before = len(rejects)
-        with (folder / f"{name}.csv").open(encoding="utf-8-sig", newline="") as file:
+        # Hash and parse the same bytes, including the original BOM and line endings.
+        source = (folder / f"{name}.csv").read_bytes()
+        digest.update(source)
+        with TextIOWrapper(BytesIO(source), encoding="utf-8-sig", newline="") as file:
             reader = csv.DictReader(file, strict=True)
-            if reader.fieldnames != schema.split():
+            fields = schema.split()
+            if reader.fieldnames != fields:
                 raise ValueError(f"Unexpected header in {name}")
-            columns[name] = schema.split()
+            columns[name] = fields
             if name == "leads":
                 columns[name].append("phone_raw")
             if name == "activities":
@@ -70,19 +76,21 @@ def extract(folder, today, rules):
                     person["lead_status"] = "Disqualified"
                 if not person["phone"] and row["phone"]:
                     person["phone"], person["phone_raw"] = row["phone"], row["phone_raw"]
-                for field in [ "company_size", "country", "owner"]:
+                for field in ["company_size", "country", "owner"]:
                     if not person[field]:
                         person[field] = row[field]
             rows = list(people.values())
         rejected = len(rejects) - before
-        print(f"{name}: raw={valid+rejected} valid={valid} merged={valid-len(rows)} rejected={rejected}")
-        counts[name] = dict(raw=total, loaded=len(rows), merged=valid-len(rows), rejected=rejected)
+        loaded = len(rows)
+        merged = valid - loaded
+        print(f"{name}: raw={total} valid={valid} merged={merged} rejected={rejected}")
+        counts[name] = dict(raw=total, loaded=loaded, merged=merged, rejected=rejected)
         tables[name] = rows
     tables["aliases"] = [dict(source_id=k, lead_id=v) for k, v in aliases.items()]
     columns["aliases"] = ["source_id", "lead_id"]
     tables["rejects"] = rejects
     columns["rejects"] = ["dataset", "line", "reason", "original"]
-    return tables, columns, counts
+    return tables, columns, counts, digest.hexdigest()
 
 
 def export(path, fields, rows):
@@ -107,11 +115,8 @@ def quality_issues(db):
                 yield dict(lead_id=row["lead_id"], record=row["lead_id"], issue=issue, value=value)
 
 
-def snapshot(db, today, rules, folder):
+def snapshot(db, today, rules, input_hash):
     payload = json.dumps(rules, sort_keys=True)
-    digest = sha256()
-    for name in SCHEMA:
-        digest.update((folder / f"{name}.csv").read_bytes())
     key = (today.isoformat(), rules["version"])
     db.execute("""CREATE TABLE IF NOT EXISTS runs(
         as_of TEXT, version TEXT, settings TEXT, input_hash TEXT, PRIMARY KEY(as_of,version))""")
@@ -122,9 +127,9 @@ def snapshot(db, today, rules, folder):
     if previous and previous[0] != payload:
         raise ValueError("Settings changed. Use a new version.")
     old = db.execute("SELECT settings,input_hash FROM runs WHERE as_of=? AND version=?", key).fetchone()
-    if old and tuple(old) != (payload, digest.hexdigest()):
+    if old and tuple(old) != (payload, input_hash):
         raise ValueError("Snapshot already exists with different inputs or settings. Use a new version.")
-    db.execute("INSERT OR IGNORE INTO runs VALUES (?,?,?,?)", (*key, payload, digest.hexdigest()))
+    db.execute("INSERT OR IGNORE INTO runs VALUES (?,?,?,?)", (*key, payload, input_hash))
     if old:
         stored = list(db.execute("SELECT * FROM history WHERE as_of=? AND version=? ORDER BY lead_id", key))
         current = list(db.execute("""SELECT as_of,rule_version,lead_id,stage,team,priority,score,reason
@@ -138,12 +143,12 @@ def snapshot(db, today, rules, folder):
 def run(today, folder=ROOT / "data/raw", out=ROOT / "published", rules=RULES):
     validate_rules(rules)
     with publication(out, today, rules["version"]) as (db, staging, metadata):
-        tables, columns, counts = extract(folder, today, rules)
+        tables, columns, counts, input_hash = extract(folder, today, rules)
         metadata["counts"] = counts
         if not tables["leads"]:
             raise ValueError("No usable leads")
-        build(db, tables, columns, counts, today, rules, folder, staging)
-        expected = {team.lower().replace(" ", "_") + ".csv" for team in TEAMS}
+        build(db, tables, columns, counts, today, rules, input_hash, staging)
+        expected = {queue_filename(team) for team in TEAMS}
         expected.update({"exceptions.csv", "warnings.csv", "rejects.csv",
                          "analytics.txt", "quality.json", "scoring_comparison.csv", "team_changes.csv"})
         for name in expected:
@@ -153,7 +158,7 @@ def run(today, folder=ROOT / "data/raw", out=ROOT / "published", rules=RULES):
     return staging
 
 
-def build(db, tables, columns, counts, today, rules, folder, out):
+def build(db, tables, columns, counts, today, rules, input_hash, out):
     db.execute("PRAGMA foreign_keys=ON")
     db.execute("BEGIN")
     for name in ["routes", "customer_360", *reversed(tables)]:
@@ -197,7 +202,7 @@ def build(db, tables, columns, counts, today, rules, folder, out):
     if db.execute("SELECT sum(amount) FROM orders").fetchone()[0] != db.execute(
             "SELECT sum(ltv) FROM routes WHERE first_order IS NOT NULL").fetchone()[0]:
         raise ValueError("Revenue reconciliation failed")
-    snapshot(db, today, rules, folder)
+    snapshot(db, today, rules, input_hash)
     print(f"routed={len(people)} as_of={today} version={rules['version']}")
     issues = list(quality_issues(db))
     export(out / "warnings.csv", ["lead_id", "record", "issue", "value"], issues)
@@ -234,7 +239,7 @@ def write_queues(db, out):
             CASE WHEN stage='Opportunity' THEN next_close END,
             CASE WHEN stage='SQL' THEN last_activity END DESC,
             ltv DESC,score DESC,lead_id""", (team,))
-        export(out / (team.lower().replace(" ", "_") + ".csv"),
+        export(out / queue_filename(team),
                [c[0] for c in result.description], map(dict, result))
 
 

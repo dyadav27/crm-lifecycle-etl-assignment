@@ -3,7 +3,7 @@ import csv
 import json
 from datetime import timedelta
 
-from .rules import TEAMS
+from .rules import TEAMS, queue_filename
 
 
 def exceptions(rejects):
@@ -30,7 +30,7 @@ def exceptions(rejects):
 def evaluate(db, out, today, rules, counts):
     queues = {}
     for team in TEAMS:
-        with (out / (team.lower().replace(" ", "_") + ".csv")).open(encoding="utf-8", newline="") as file:
+        with (out / queue_filename(team)).open(encoding="utf-8", newline="") as file:
             for row in csv.DictReader(file):
                 key = row["lead_id"]
                 if key in queues or row["team"] != team or not row["next_action"] or not row["reason"]:

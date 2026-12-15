@@ -70,6 +70,11 @@ def publication(out, today, version):
                     (out / "CURRENT.json").read_bytes())
             switch(out, metadata)
         except Exception as exc:
-            metadata.update(status="failed", ended_utc=now(), error=str(exc))
-            (folder / "failed.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+            try:
+                metadata.update(status="failed", ended_utc=now(), error=str(exc))
+                (folder / "failed.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+            except Exception as report_error:
+                # Diagnostics must never replace the original publication failure.
+                if hasattr(exc, "add_note"):
+                    exc.add_note(f"Could not write failed.json: {report_error}")
             raise

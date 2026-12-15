@@ -2,7 +2,6 @@ import csv
 import sqlite3
 import tempfile
 import unittest
-from contextlib import closing
 from datetime import date
 from pathlib import Path
 from unittest.mock import patch
@@ -85,6 +84,7 @@ class WarehouseTests(unittest.TestCase):
         self.assertEqual(current(self.root), self.out)
         self.assertEqual(before, (self.out / "renewals.csv").read_bytes())
         self.assertEqual(self.db.execute("SELECT count(*) FROM runs").fetchone()[0], 1)
+
     def test_exception_coverage(self):
         with (self.out / "exceptions.csv").open() as file:
             review = list(csv.DictReader(file))
