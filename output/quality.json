@@ -1,5 +1,20 @@
 {
   "as_of": "2026-11-16",
+  "checks": {
+    "accepted_people": 240,
+    "accepted_spend_usd": 2760000,
+    "commercial_holds": 18,
+    "due_in_service": 2,
+    "due_people": 7,
+    "matched_urgent_people": 7,
+    "raw_rows": 1471,
+    "rejected_rows": 33,
+    "renewal_flags": 7,
+    "sales_people": 79,
+    "sales_without_phone": 49,
+    "service_owners": 7,
+    "unique_assignments": 240
+  },
   "counts": {
     "activities": {
       "loaded": 942,
@@ -31,6 +46,10 @@
       "raw": 82,
       "rejected": 1
     }
+  },
+  "manual_review": {
+    "Revenue Operations": 2,
+    "Service": 1
   },
   "passive_capped": 22,
   "teams": {

@@ -80,3 +80,30 @@ class WarehouseTests(unittest.TestCase):
                 run(DAY, out=self.out, rules=dict(RULES, version="trial", urgent_days=0))
         self.assertEqual(before, (self.out / "renewals.csv").read_bytes())
         self.assertEqual(self.db.execute("SELECT count(*) FROM runs").fetchone()[0], 1)
+    def test_exception_coverage(self):
+        with (self.out / "exceptions.csv").open() as file:
+            review = list(csv.DictReader(file))
+        self.assertEqual([r["source_id"] for r in review], ["T00082", "O00067", "O00068"])
+        self.assertEqual(review[0]["priority"], "1")
+        self.assertEqual(sum(int(r["raw_amount"].replace("$", "").replace(",", ""))
+                             for r in review[1:]), 18000)
+
+    def test_broken_hold_blocks_publication(self):
+        from src.pipeline import write_queues
+
+        def damage_export(db, out):
+            write_queues(db, out)
+            path = out / "service.csv"
+            with path.open() as file:
+                rows = list(csv.DictReader(file))
+            rows[0]["commercial_hold"] = "0"
+            with path.open("w", newline="") as file:
+                writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+                writer.writeheader()
+                writer.writerows(rows)
+
+        prior = (self.out / "service.csv").read_bytes()
+        with patch("src.pipeline.write_queues", side_effect=damage_export):
+            with self.assertRaisesRegex(ValueError, "commercial hold"):
+                run(DAY, out=self.out)
+        self.assertEqual(prior, (self.out / "service.csv").read_bytes())

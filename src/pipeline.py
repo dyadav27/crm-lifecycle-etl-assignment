@@ -9,6 +9,7 @@ from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from .evaluation import evaluate, exceptions
 from .rules import RULES, TEAMS, classify, clean
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -196,8 +197,14 @@ def build(db, tables, columns, counts, today, rules, folder, out):
                    warnings=Counter(i["issue"] for i in issues),
                    passive_capped=sum(p["passive_raw"] > rules["passive_cap"] for p in people),
                    teams=Counter(d["team"] for d in decisions))
-    (out / "quality.json").write_text(json.dumps(profile, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     write_queues(db, out)
+    review = sorted(exceptions(tables["rejects"]), key=lambda r: r["priority"])
+    export(out / "exceptions.csv", ["priority", "review_owner", "source_id", "source_lead",
+           "raw_amount", "reason", "action"], review)
+    profile["checks"] = evaluate(db, out, today, rules, counts)
+    profile["manual_review"] = Counter(r["review_owner"] for r in review)
+    print(f"Verified {len(people)} assignments. Rejected events needing review: {len(review)}")
+    (out / "quality.json").write_text(json.dumps(profile, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     export(out / "rejects.csv", columns["rejects"], tables["rejects"])
     write_analytics(db, out)
 

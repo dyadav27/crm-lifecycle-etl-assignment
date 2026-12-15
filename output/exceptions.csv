@@ -1,0 +1,4 @@
+priority,review_owner,source_id,source_lead,raw_amount,reason,action
+1,Service,T00082,L7773,,unknown or rejected lead,Verify case immediately in source CRM and resolve identity before outreach
+2,Revenue Operations,O00067,L7771,9000,unknown or rejected lead,Verify order and account link before attributing spend
+2,Revenue Operations,O00068,L7772,"$9,000",unknown or rejected lead,Verify order and account link before attributing spend

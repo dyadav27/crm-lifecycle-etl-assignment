@@ -42,3 +42,5 @@ GROUP BY version,stage ORDER BY version,stage;
 ```
 
 Use a new version for changes to settings, routing logic or corrected inputs for an existing date. Real historical movements require daily extracts. Running the single sample against earlier dates cannot reconstruct past CRM statuses.
+
+See [run acceptance checks and business metrics](docs/evaluation.md) and [urgent or financial exceptions](output/exceptions.csv) before using the team lists.
