@@ -9,6 +9,7 @@ from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from .scoring_analysis import compare
 from .evaluation import evaluate, exceptions
 from .rules import RULES, TEAMS, classify, clean
 
@@ -207,6 +208,9 @@ def build(db, tables, columns, counts, today, rules, folder, out):
     (out / "quality.json").write_text(json.dumps(profile, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     export(out / "rejects.csv", columns["rejects"], tables["rejects"])
     write_analytics(db, out)
+    scores = list(compare(db, today, rules))
+    export(out / "scoring_comparison.csv", list(scores[0]), scores)
+    export(out / "team_changes.csv", list(scores[0]), [r for r in scores if r["team_changed"]])
 
 
 def write_queues(db, out):

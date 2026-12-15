@@ -1,0 +1,24 @@
+lead_id,as_of,crm_status,last_activity,last_demo,forms_90d,last_form_90d,baseline_intent,baseline_passive,weighted_intent,weighted_passive,baseline_score,weighted_score,baseline_stage,weighted_stage,baseline_team,weighted_team,baseline_priority,weighted_priority,team_changed
+L0003,2026-11-16,New,2026-11-09,,3,2026-11-09,60,20,40.0,13.75,80,53.75,SQL,MQL,Inside Sales,Marketing Nurture,2,2,1
+L0023,2026-11-16,New,2026-11-01,,3,2026-10-07,60,20,30.0,16.25,80,46.25,SQL,MQL,Inside Sales,Marketing Nurture,2,2,1
+L0026,2026-11-16,New,2026-11-13,,3,2026-11-13,60,19,45.0,10.0,79,55.0,SQL,MQL,Inside Sales,Marketing Nurture,2,2,1
+L0035,2026-11-16,Working,2026-11-11,,2,2026-10-31,40,20,30.0,20,60,50.0,SQL,MQL,Inside Sales,Marketing Nurture,2,2,1
+L0044,2026-11-16,Working,2026-11-10,,2,2026-10-19,40,20,25.0,20,60,45.0,SQL,MQL,Inside Sales,Marketing Nurture,2,2,1
+L0053,2026-11-16,Working,2026-11-08,,3,2026-10-13,60,19,30.0,11.75,79,41.75,SQL,MQL,Enterprise Sales,Marketing Nurture,2,2,1
+L0060,2026-11-16,Working,2026-11-15,,3,2026-10-27,60,20,45.0,14.5,80,59.5,SQL,MQL,Inside Sales,Marketing Nurture,2,2,1
+L0069,2026-11-16,Working,2026-11-10,,3,2026-10-15,60,18,30.0,12.25,78,42.25,SQL,MQL,Inside Sales,Marketing Nurture,2,2,1
+L0074,2026-11-16,Working,2026-11-08,,2,2026-10-23,40,20,25.0,14.75,60,39.75,SQL,MQL,Inside Sales,Marketing Nurture,2,2,1
+L0076,2026-11-16,New,2026-11-06,,2,2026-11-06,40,20,30.0,15.0,60,45.0,SQL,MQL,Inside Sales,Marketing Nurture,2,2,1
+L0079,2026-11-16,Working,2026-11-12,,3,2026-10-29,60,20,35.0,20,80,55.0,SQL,MQL,Enterprise Sales,Marketing Nurture,2,2,1
+L0082,2026-11-16,Working,2026-11-06,,3,2026-10-22,60,20,35.0,17.25,80,52.25,SQL,MQL,Inside Sales,Marketing Nurture,2,2,1
+L0085,2026-11-16,Working,2026-11-08,,3,2026-10-31,60,18,35.0,11.25,78,46.25,SQL,MQL,Enterprise Sales,Marketing Nurture,2,2,1
+L0096,2026-11-16,New,2026-11-15,,2,2026-11-07,40,20,25.0,20,60,45.0,SQL,MQL,Inside Sales,Marketing Nurture,2,2,1
+L0112,2026-11-16,Working,2026-11-09,,2,2026-10-29,40,20,30.0,11.5,60,41.5,SQL,MQL,Inside Sales,Marketing Nurture,2,2,1
+L0117,2026-11-16,Working,2026-11-07,,2,2026-10-25,40,20,30.0,17.25,60,47.25,SQL,MQL,Inside Sales,Marketing Nurture,2,2,1
+L0126,2026-11-16,Working,2026-11-10,,2,2026-10-30,40,20,25.0,13.75,60,38.75,SQL,MQL,Inside Sales,Marketing Nurture,2,2,1
+L0131,2026-11-16,Working,2026-11-01,,3,2026-11-01,60,20,35.0,14.25,80,49.25,SQL,MQL,Enterprise Sales,Marketing Nurture,2,2,1
+L0143,2026-11-16,New,2026-11-15,,3,2026-10-28,60,14,35.0,9.5,74,44.5,SQL,MQL,Enterprise Sales,Marketing Nurture,2,2,1
+L0150,2026-11-16,Working,2026-11-14,,2,2026-10-23,40,20,25.0,20,60,45.0,SQL,MQL,Enterprise Sales,Marketing Nurture,2,2,1
+L0157,2026-11-16,New,2026-11-15,,3,2026-11-12,60,19,45.0,13.5,79,58.5,SQL,MQL,Enterprise Sales,Marketing Nurture,2,2,1
+L0209,2026-11-16,Working,2026-11-08,,3,2026-11-08,60,20,40.0,17.75,80,57.75,SQL,MQL,Inside Sales,Marketing Nurture,2,2,1
+L0220,2026-11-16,New,2026-11-10,,3,2026-11-10,60,19,50.0,9.5,79,59.5,SQL,MQL,Inside Sales,Marketing Nurture,2,2,1
