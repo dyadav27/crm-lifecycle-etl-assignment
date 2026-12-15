@@ -38,9 +38,9 @@ class Tests(unittest.TestCase):
 
     def test_sample_rerun(self):
         with tempfile.TemporaryDirectory() as folder:
-            out = Path(folder)
+            root = Path(folder)
             def snapshot():
-                run(DAY, out=out)
+                out = run(DAY, out=root)
                 with closing(sqlite3.connect(out / "crm.db")) as db:
                     self.assertFalse(db.execute("PRAGMA foreign_key_check").fetchall())
                     self.assertEqual(db.execute("SELECT count(*) FROM routes").fetchone()[0], 240)

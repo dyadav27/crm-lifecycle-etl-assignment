@@ -56,7 +56,7 @@ class Scenarios(unittest.TestCase):
         folder = Path(tmp.name)
         fixture(folder)
         cls.out = folder / "reports"
-        run(DAY, folder, cls.out)
+        cls.out = run(DAY, folder, cls.out)
         with closing(sqlite3.connect(cls.out / "crm.db")) as db:
             db.row_factory = sqlite3.Row
             cls.people = {r["lead_id"]: dict(r) for r in db.execute("SELECT * FROM routes")}
@@ -104,7 +104,7 @@ class Recency(unittest.TestCase):
     def test_actual_changes_and_fractional_scores(self):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder)
-            run(DAY, out=out)
+            out = run(DAY, out=out)
             rows = read_rows(out / "scoring_comparison.csv")
             changes = read_rows(out / "team_changes.csv")
             self.assertEqual(len(rows), 240)

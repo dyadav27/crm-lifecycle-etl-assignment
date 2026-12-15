@@ -4,10 +4,9 @@ import json
 import sqlite3
 from collections import Counter
 from hashlib import sha256
-from contextlib import closing
 from datetime import date
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from .publication import publication
 
 from .scoring_analysis import compare
 from .evaluation import evaluate, exceptions
@@ -119,6 +118,9 @@ def snapshot(db, today, rules, folder):
     db.execute("""CREATE TABLE IF NOT EXISTS history(
         as_of TEXT, version TEXT, lead_id TEXT, stage TEXT, team TEXT, priority INTEGER,
         score INTEGER, reason TEXT, PRIMARY KEY(as_of,version,lead_id))""")
+    previous = db.execute("SELECT settings FROM runs WHERE version=? LIMIT 1", (rules["version"],)).fetchone()
+    if previous and previous[0] != payload:
+        raise ValueError("Settings changed. Use a new version.")
     old = db.execute("SELECT settings,input_hash FROM runs WHERE as_of=? AND version=?", key).fetchone()
     if old and tuple(old) != (payload, digest.hexdigest()):
         raise ValueError("Snapshot already exists with different inputs or settings. Use a new version.")
@@ -133,18 +135,22 @@ def snapshot(db, today, rules, folder):
                   SELECT as_of,rule_version,lead_id,stage,team,priority,score,reason FROM routes""")
 
 
-def run(today, folder=ROOT / "data/raw", out=ROOT / "output", rules=RULES):
+def run(today, folder=ROOT / "data/raw", out=ROOT / "published", rules=RULES):
     validate_rules(rules)
-    out.mkdir(exist_ok=True, parents=True)
-    tables, columns, counts = extract(folder, today, rules)
-    if not tables["leads"]:
-        raise ValueError("No usable leads")
-    with TemporaryDirectory(dir=out) as temp:
-        staging = Path(temp)
-        with closing(sqlite3.connect(out / "crm.db")) as db, db:
-            build(db, tables, columns, counts, today, rules, folder, staging)
-        for file in staging.iterdir():
-            file.replace(out / file.name)
+    with publication(out, today, rules["version"]) as (db, staging, metadata):
+        tables, columns, counts = extract(folder, today, rules)
+        metadata["counts"] = counts
+        if not tables["leads"]:
+            raise ValueError("No usable leads")
+        build(db, tables, columns, counts, today, rules, folder, staging)
+        expected = {team.lower().replace(" ", "_") + ".csv" for team in TEAMS}
+        expected.update({"exceptions.csv", "warnings.csv", "rejects.csv",
+                         "analytics.txt", "quality.json", "scoring_comparison.csv", "team_changes.csv"})
+        for name in expected:
+            if not (staging / name).stat().st_size:
+                raise ValueError(f"Empty artifact {name}")
+    print(f"Published {staging}")
+    return staging
 
 
 def build(db, tables, columns, counts, today, rules, folder, out):
@@ -247,6 +253,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--as-of", type=date.fromisoformat, required=True)
     parser.add_argument("--rules", type=Path, default=ROOT / "rules.json")
-    parser.add_argument("--out", type=Path, default=ROOT / "output")
+    parser.add_argument("--out", type=Path, default=ROOT / "published")
     args = parser.parse_args()
     run(args.as_of, out=args.out, rules=json.loads(args.rules.read_text(encoding="utf-8-sig")))

@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from src.pipeline import run
+from src.publication import current
 from src.rules import RULES, clean, route
 
 DAY = date(2026, 11, 16)
@@ -38,8 +39,8 @@ class WarehouseTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.out = Path(tmp.name)
-        run(DAY, out=self.out)
+        self.root = Path(tmp.name)
+        self.out = run(DAY, out=self.root)
         self.db = sqlite3.connect(self.out / "crm.db")
         self.addCleanup(self.db.close)
 
@@ -63,12 +64,15 @@ class WarehouseTests(unittest.TestCase):
 
     def test_history_and_threshold_change(self):
         with self.assertRaisesRegex(ValueError, "new version"):
-            run(DAY, out=self.out, rules=dict(RULES, sql=70))
+            run(DAY, out=self.root, rules=dict(RULES, sql=70))
         # Three more leads cross the boundary when passive engagement is capped.
         rows = self.db.execute("""SELECT lead_id FROM routes WHERE stage='SQL' AND lead_status!='Qualified'
                                   AND score<70 AND intent_points+passive_raw>=70 ORDER BY lead_id""")
         self.assertEqual([r[0] for r in rows], ["L0096", "L0117", "L0150"])
-        run(DAY, out=self.out, rules=dict(RULES, version="trial", sql=70))
+        new = run(DAY, out=self.root, rules=dict(RULES, version="trial", sql=70))
+        self.assertEqual(self.db.execute("SELECT count(*) FROM history").fetchone()[0], 240)
+        self.db = sqlite3.connect(new / "crm.db")
+        self.addCleanup(self.db.close)
         result = self.db.execute("""SELECT version,count(*),sum(stage='SQL') FROM history
                                     GROUP BY version ORDER BY version""")
         self.assertEqual(result.fetchall(), [("2.0", 240, 56), ("trial", 240, 47)])
@@ -77,7 +81,8 @@ class WarehouseTests(unittest.TestCase):
         before = (self.out / "renewals.csv").read_bytes()
         with patch("src.pipeline.write_analytics", side_effect=RuntimeError("failed")):
             with self.assertRaises(RuntimeError):
-                run(DAY, out=self.out, rules=dict(RULES, version="trial", urgent_days=0))
+                run(DAY, out=self.root, rules=dict(RULES, version="trial", urgent_days=0))
+        self.assertEqual(current(self.root), self.out)
         self.assertEqual(before, (self.out / "renewals.csv").read_bytes())
         self.assertEqual(self.db.execute("SELECT count(*) FROM runs").fetchone()[0], 1)
     def test_exception_coverage(self):
@@ -105,5 +110,6 @@ class WarehouseTests(unittest.TestCase):
         prior = (self.out / "service.csv").read_bytes()
         with patch("src.pipeline.write_queues", side_effect=damage_export):
             with self.assertRaisesRegex(ValueError, "commercial hold"):
-                run(DAY, out=self.out)
+                run(DAY, out=self.root)
+        self.assertEqual(current(self.root), self.out)
         self.assertEqual(prior, (self.out / "service.csv").read_bytes())
