@@ -1,83 +1,83 @@
-lead_id,score,stage,team,priority,reason,ltv,renewal_days,sql_plus,first_name,last_name,email,phone,company
-L0070,54,MQL,Marketing Nurture,2,Engagement score 54,0,,0,Rohan,Müller,rohan.muller@apex-health-12.example.com,,Apex Health 12
-L0189,12,Subscriber,Marketing Nurture,4,Engagement score 12,0,,0,Isha,Singh,isha.singh@pioneer-labs-57.example.com,+919888112812,Pioneer Labs 57
-L0010,10,Subscriber,Marketing Nurture,4,Engagement score 10,0,,0,Rohan,Costa,rohan.costa@pioneer-studio-78.example.com,,Pioneer Studio 78
-L0047,10,Subscriber,Marketing Nurture,4,Engagement score 10,0,,0,Nina,Brown,nina.brown@north-labs-10.example.com,+919833173544,North Labs 10
-L0057,10,Subscriber,Marketing Nurture,4,Engagement score 10,0,,0,Nina,Nguyen,nina.nguyen@nova-logistics-2.example.com,,Nova Logistics 2
-L0135,10,Subscriber,Marketing Nurture,4,Engagement score 10,0,,0,Olivia,Roy,olivia.roy@apex-finance-36.example.com,,Apex Finance 36
-L0232,10,Subscriber,Marketing Nurture,4,Engagement score 10,0,,0,Noah,Mehta,noah.mehta@cedar-studio-25.example.com,+19885558592,Cedar Studio 25
-L0027,7,Subscriber,Marketing Nurture,4,Engagement score 7,0,,0,Lucas,Nguyen,lucas.nguyen@nova-works-38.example.com,+16795552233,Nova Works 38
-L0046,7,Subscriber,Marketing Nurture,4,Engagement score 7,0,,0,Chloe,Das,chloe.das@north-mobility-18.example.com,,North Mobility 18
-L0052,7,Subscriber,Marketing Nurture,4,Engagement score 7,0,,0,Noah,Brown,noah.brown@zen-studio-52.example.com,+12465551637,Zen Studio 52
-L0059,7,Subscriber,Marketing Nurture,4,Engagement score 7,0,,0,Noah,Walker,noah.walker@bright-works-96.example.com,,Bright Works 96
-L0084,7,Subscriber,Marketing Nurture,4,Engagement score 7,0,,0,Noah,Lee,noah.lee@zen-foods-47.example.com,+919833188838,Zen Foods 47
-L0089,7,Subscriber,Marketing Nurture,4,Engagement score 7,0,,0,Aarav,Lee,aarav.lee@nova-health-27.example.com,+919841966313,Nova Health 27
-L0097,7,Suppressed,Marketing Nurture,4,Review only - do not contact,0,,0,Liam,Müller,liam.muller@orbit-logistics-34.example.com,,Orbit Logistics 34
-L0114,7,Subscriber,Marketing Nurture,4,Engagement score 7,0,,0,Hana,Patel,hana.patel@blue-labs-65.example.com,,Blue Labs 65
-L0176,7,Subscriber,Marketing Nurture,4,Engagement score 7,0,,0,Omar,Brown,omar.brown@zen-foods-56.example.com,+17575554869,Zen Foods 56
-L0184,7,Subscriber,Marketing Nurture,4,Engagement score 7,0,,0,Sofia,Garcia,sofia.garcia@north-mobility-17.example.com,+919898099795,North Mobility 17
-L0219,7,Subscriber,Marketing Nurture,4,Engagement score 7,0,,0,Sofia,Silva,sofia.silva@summit-works-50.example.com,+919862744287,Summit Works 50
-L0229,7,Subscriber,Marketing Nurture,4,Engagement score 7,0,,0,Maya,Kapoor,maya.kapoor@north-studio-55.example.com,,North Studio 55
-L0008,5,Subscriber,Marketing Nurture,4,Engagement score 5,0,,0,Arjun,Silva,arjun.silva@zen-finance-97.example.com,,Zen Finance 97
-L0013,5,Subscriber,Marketing Nurture,4,Engagement score 5,0,,0,Ethan,Smith,ethan.smith@zen-retail-14.example.com,,Zen Retail 14
-L0045,5,Subscriber,Marketing Nurture,4,Engagement score 5,0,,0,Lucas,Patel,lucas.patel@north-foods-47.example.com,,North Foods 47
-L0090,5,Subscriber,Marketing Nurture,4,Engagement score 5,0,,0,Rohan,Smith,rohan.smith@zen-mobility-8.example.com,,Zen Mobility 8
-L0132,5,Subscriber,Marketing Nurture,4,Engagement score 5,0,,0,Aarav,Sharma,aarav.sharma@zen-studio-16.example.com,,Zen Studio 16
-L0140,5,Subscriber,Marketing Nurture,4,Engagement score 5,0,,0,Chloe,Fox,chloe.fox@summit-mobility-74.example.com,,Summit Mobility 74
-L0160,5,Subscriber,Marketing Nurture,4,Engagement score 5,0,,0,Arjun,Khan,arjun.khan@cedar-labs-84.example.com,+919831212832,Cedar Labs 84
-L0161,5,Subscriber,Marketing Nurture,4,Engagement score 5,0,,0,Lucas,Khan,lucas.khan@summit-health-17.example.com,+19805555372,Summit Health 17
-L0204,5,Subscriber,Marketing Nurture,4,Engagement score 5,0,,0,Chloe,Kapoor,chloe.kapoor@zen-logistics-34.example.com,,Zen Logistics 34
-L0017,4,Subscriber,Marketing Nurture,4,Engagement score 4,0,,0,Maya,Rossi,maya.rossi@orbit-health-9.example.com,+12755551878,Orbit Health 9
-L0020,4,Subscriber,Marketing Nurture,4,Engagement score 4,0,,0,Dev,Costa,dev.costa@orbit-health-61.example.com,+919864807553,Orbit Health 61
-L0068,4,Subscriber,Marketing Nurture,4,Engagement score 4,0,,0,Dev,Walker,dev.walker@nova-logistics-10.example.com,+17775551539,Nova Logistics 10
-L0080,4,Subscriber,Marketing Nurture,4,Engagement score 4,0,,0,Liam,Smith,liam.smith@cedar-studio-96.example.com,,Cedar Studio 96
-L0095,4,Subscriber,Marketing Nurture,4,Engagement score 4,0,,0,Aarav,Kapoor,aarav.kapoor@orbit-logistics-43.example.com,+13335556582,Orbit Logistics 43
-L0107,4,Subscriber,Marketing Nurture,4,Engagement score 4,0,,0,Dev,Roy,dev.roy@zen-health-61.example.com,,Zen Health 61
-L0125,4,Subscriber,Marketing Nurture,4,Engagement score 4,0,,0,Noah,Roy,noah.roy@zen-finance-41.example.com,+12045556131,Zen Finance 41
-L0156,4,Subscriber,Marketing Nurture,4,Engagement score 4,0,,0,Kabir,Fox,kabir.fox@bright-works-6.example.com,+19015557124,Bright Works 6
-L0071,2,Subscriber,Marketing Nurture,4,Engagement score 2,0,,0,Dev,Kapoor,dev.kapoor@bright-foods-22.example.com,,Bright Foods 22
-L0091,2,Subscriber,Marketing Nurture,4,Engagement score 2,0,,0,Isha,Das,isha.das@orbit-finance-53.example.com,,Orbit Finance 53
-L0120,2,Subscriber,Marketing Nurture,4,Engagement score 2,0,,0,Hana,Patel,hana.patel@zen-systems-63.example.com,,Zen Systems 63
-L0163,2,Subscriber,Marketing Nurture,4,Engagement score 2,0,,0,Arjun,Patel,arjun.patel@summit-systems-57.example.com,+14925558558,Summit Systems 57
-L0166,2,Subscriber,Marketing Nurture,4,Engagement score 2,0,,0,Olivia,Rossi,olivia.rossi@zen-studio-27.example.com,,Zen Studio 27
-L0169,2,Subscriber,Marketing Nurture,4,Engagement score 2,0,,0,Sofia,Brown,sofia.brown@zen-foods-53.example.com,+919854800838,Zen Foods 53
-L0170,2,Subscriber,Marketing Nurture,4,Engagement score 2,0,,0,Dev,Fox,dev.fox@blue-labs-25.example.com,,Blue Labs 25
-L0177,2,Subscriber,Marketing Nurture,4,Engagement score 2,0,,0,Hana,Lee,hana.lee@apex-works-83.example.com,+919822151134,Apex Works 83
-L0002,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Priya,Fox,priya.fox@summit-finance-27.example.com,+919877834855,Summit Finance 27
-L0004,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Omar,Costa,omar.costa@summit-systems-21.example.com,+12395558711,Summit Systems 21
-L0011,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Liam,Costa,liam.costa@bright-works-24.example.com,+15885556363,Bright Works 24
-L0014,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Kabir,Khan,kabir.khan@cedar-labs-94.example.com,,Cedar Labs 94
-L0024,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Priya,Sharma,priya.sharma@blue-finance-8.example.com,+15835558056,Blue Finance 8
-L0028,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Kabir,Singh,kabir.singh@nova-mobility-49.example.com,,Nova Mobility 49
-L0034,0,Suppressed,Marketing Nurture,4,Review only - do not contact,0,,0,Sofia,Iyer,sofia.iyer@zen-works-68.example.com,+919816095815,Zen Works 68
-L0042,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Chloe,Mehta,chloe.mehta@north-mobility-95.example.com,,North Mobility 95
-L0043,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Maya,Iyer,maya.iyer@summit-logistics-26.example.com,,Summit Logistics 26
-L0067,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Maya,Smith,maya.smith@cedar-foods-49.example.com,+12575551154,Cedar Foods 49
-L0086,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Lucas,Garcia,lucas.garcia@blue-finance-55.example.com,+919880310522,Blue Finance 55
-L0087,0,Suppressed,Marketing Nurture,4,Review only - do not contact,0,,0,Sofia,Roy,sofia.roy@north-retail-95.example.com,+12455551201,North Retail 95
-L0099,0,Suppressed,Marketing Nurture,4,Review only - do not contact,0,,0,Priya,Mehta,priya.mehta@north-logistics-51.example.com,+919883774469,North Logistics 51
-L0101,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Arjun,Roy,arjun.roy@pioneer-mobility-87.example.com,+13235558357,Pioneer Mobility 87
-L0127,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Arjun,Khan,arjun.khan@orbit-labs-23.example.com,,Orbit Labs 23
-L0137,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Isha,Brown,isha.brown@orbit-retail-31.example.com,+14115554755,Orbit Retail 31
-L0146,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Kabir,Mehta,kabir.mehta@blue-retail-59.example.com,,Blue Retail 59
-L0149,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Ethan,Kapoor,ethan.kapoor@orbit-studio-20.example.com,,Orbit Studio 20
-L0151,0,Suppressed,Marketing Nurture,4,Review only - do not contact,0,,0,Dev,Nguyen,dev.nguyen@pioneer-studio-54.example.com,,Pioneer Studio 54
-L0155,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Lucas,Costa,lucas.costa@apex-mobility-12.example.com,,Apex Mobility 12
-L0159,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Hana,Mehta,hana.mehta@cedar-retail-74.example.com,,Cedar Retail 74
-L0167,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Hana,Roy,hana.roy@pioneer-labs-59.example.com,,Pioneer Labs 59
-L0188,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Liam,Brown,liam.brown@cedar-finance-95.example.com,+13235559943,Cedar Finance 95
-L0193,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Isha,Roy,isha.roy@pioneer-retail-12.example.com,,Pioneer Retail 12
-L0198,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Dev,Kapoor,dev.kapoor@pioneer-works-59.example.com,+13355556021,Pioneer Works 59
-L0199,0,Suppressed,Marketing Nurture,4,Review only - do not contact,0,,0,Isha,Fox,isha.fox@bright-studio-37.example.com,+19255553514,Bright Studio 37
-L0201,0,Suppressed,Marketing Nurture,4,Review only - do not contact,0,,0,Liam,Kapoor,liam.kapoor@cedar-retail-63.example.com,+919890956358,Cedar Retail 63
-L0206,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Sofia,Costa,sofia.costa@orbit-health-15.example.com,,Orbit Health 15
-L0208,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Chloe,Sharma,chloe.sharma@north-labs-96.example.com,+15565556770,North Labs 96
-L0210,0,Suppressed,Marketing Nurture,4,Review only - do not contact,0,,0,Emma,Brown,emma.brown@north-works-87.example.com,+919834064874,North Works 87
-L0215,0,Suppressed,Marketing Nurture,4,Review only - do not contact,0,,0,Dev,Garcia,dev.garcia@zen-finance-35.example.com,,Zen Finance 35
-L0216,0,Suppressed,Marketing Nurture,4,Review only - do not contact,0,,0,Nina,Brown,nina.brown@orbit-systems-82.example.com,+919892466364,Orbit Systems 82
-L0225,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Emma,Garcia,emma.garcia@orbit-logistics-57.example.com,,Orbit Logistics 57
-L0230,0,Suppressed,Marketing Nurture,4,Review only - do not contact,0,,0,Kabir,Das,kabir.das@zen-systems-44.example.com,,Zen Systems 44
-L0231,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Hana,Walker,hana.walker@nova-mobility-79.example.com,+15095552435,Nova Mobility 79
-L0235,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Olivia,Rossi,olivia.rossi@bright-studio-78.example.com,+919816767531,Bright Studio 78
-L0236,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Sofia,Brown,sofia.brown@apex-labs-94.example.com,,Apex Labs 94
-L0238,0,Subscriber,Marketing Nurture,4,Engagement score 0,0,,0,Emma,Das,emma.das@pioneer-finance-4.example.com,+919829539994,Pioneer Finance 4
+lead_id,priority,stage,team,company,first_name,last_name,email,phone,commercial_hold,next_action,reason,relationship,open_tickets,ticket_age,renewal_due,renewal_days,next_expiry,ltv,company_size,largest_deal,next_close,last_activity,last_demo,intent_points,passive_points,score,as_of,rule_version
+L0070,2,MQL,Marketing Nurture,Apex Health 12,Rohan,Müller,rohan.muller@apex-health-12.example.com,,0,Select follow-up based on recent activity,Engagement score 54,Prospect,0,,0,,,0,12,,,2026-11-15,,40,14,54,2026-11-16,2.0
+L0189,4,Subscriber,Marketing Nurture,Pioneer Labs 57,Isha,Singh,isha.singh@pioneer-labs-57.example.com,+919888112812,0,Check consent before introductory nurture,Engagement score 12,Prospect,0,,0,,,0,80,,,2026-11-16,,0,12,12,2026-11-16,2.0
+L0010,4,Subscriber,Marketing Nurture,Pioneer Studio 78,Rohan,Costa,rohan.costa@pioneer-studio-78.example.com,,0,Check consent before introductory nurture,Engagement score 10,Prospect,0,,0,,,0,80,,,2026-11-08,,0,10,10,2026-11-16,2.0
+L0047,4,Subscriber,Marketing Nurture,North Labs 10,Nina,Brown,nina.brown@north-labs-10.example.com,+919833173544,0,Check consent before introductory nurture,Engagement score 10,Prospect,0,,0,,,0,650,,,2026-11-06,,0,10,10,2026-11-16,2.0
+L0057,4,Subscriber,Marketing Nurture,Nova Logistics 2,Nina,Nguyen,nina.nguyen@nova-logistics-2.example.com,,0,Check consent before introductory nurture,Engagement score 10,Prospect,0,,0,,,0,150,,,2026-11-09,,0,10,10,2026-11-16,2.0
+L0135,4,Subscriber,Marketing Nurture,Apex Finance 36,Olivia,Roy,olivia.roy@apex-finance-36.example.com,,0,Check consent before introductory nurture,Engagement score 10,Prospect,0,,0,,,0,80,,,2026-09-21,,0,10,10,2026-11-16,2.0
+L0232,4,Subscriber,Marketing Nurture,Cedar Studio 25,Noah,Mehta,noah.mehta@cedar-studio-25.example.com,,0,Check consent before introductory nurture,Engagement score 10,Prospect,0,,0,,,0,25,,,2026-11-15,,0,10,10,2026-11-16,2.0
+L0027,4,Subscriber,Marketing Nurture,Nova Works 38,Lucas,Nguyen,lucas.nguyen@nova-works-38.example.com,,0,Check consent before introductory nurture,Engagement score 7,Prospect,0,,0,,,0,250,,,2026-11-16,,0,7,7,2026-11-16,2.0
+L0046,4,Subscriber,Marketing Nurture,North Mobility 18,Chloe,Das,chloe.das@north-mobility-18.example.com,,0,Check consent before introductory nurture,Engagement score 7,Prospect,0,,0,,,0,1200,,,2026-10-31,,0,7,7,2026-11-16,2.0
+L0052,4,Subscriber,Marketing Nurture,Zen Studio 52,Noah,Brown,noah.brown@zen-studio-52.example.com,,0,Check consent before introductory nurture,Engagement score 7,Prospect,0,,0,,,0,1200,,,2026-10-27,,0,7,7,2026-11-16,2.0
+L0059,4,Subscriber,Marketing Nurture,Bright Works 96,Noah,Walker,noah.walker@bright-works-96.example.com,,0,Check consent before introductory nurture,Engagement score 7,Prospect,0,,0,,,0,3000,,,2026-10-24,,0,7,7,2026-11-16,2.0
+L0084,4,Subscriber,Marketing Nurture,Zen Foods 47,Noah,Lee,noah.lee@zen-foods-47.example.com,+919833188838,0,Check consent before introductory nurture,Engagement score 7,Prospect,0,,0,,,0,,,,2026-11-14,,0,7,7,2026-11-16,2.0
+L0089,4,Subscriber,Marketing Nurture,Nova Health 27,Aarav,Lee,aarav.lee@nova-health-27.example.com,+919841966313,0,Check consent before introductory nurture,Engagement score 7,Prospect,0,,0,,,0,1200,,,2026-11-11,,0,7,7,2026-11-16,2.0
+L0097,4,Suppressed,Marketing Nurture,Orbit Logistics 34,Liam,Müller,,,1,Internal review only. Do not contact,Review only - do not contact,Prospect,0,,0,,,0,80,,,2026-11-13,,0,7,7,2026-11-16,2.0
+L0114,4,Subscriber,Marketing Nurture,Blue Labs 65,Hana,Patel,hana.patel@blue-labs-65.example.com,,0,Check consent before introductory nurture,Engagement score 7,Prospect,0,,0,,,0,650,,,2026-11-01,,0,7,7,2026-11-16,2.0
+L0176,4,Subscriber,Marketing Nurture,Zen Foods 56,Omar,Brown,omar.brown@zen-foods-56.example.com,,0,Check consent before introductory nurture,Engagement score 7,Prospect,0,,0,,,0,3000,,,2026-11-10,,0,7,7,2026-11-16,2.0
+L0184,4,Subscriber,Marketing Nurture,North Mobility 17,Sofia,Garcia,sofia.garcia@north-mobility-17.example.com,+919898099795,0,Check consent before introductory nurture,Engagement score 7,Prospect,0,,0,,,0,400,,,2026-09-28,,0,7,7,2026-11-16,2.0
+L0219,4,Subscriber,Marketing Nurture,Summit Works 50,Sofia,Silva,sofia.silva@summit-works-50.example.com,+919862744287,0,Check consent before introductory nurture,Engagement score 7,Prospect,0,,0,,,0,12,,,2026-11-14,,0,7,7,2026-11-16,2.0
+L0229,4,Subscriber,Marketing Nurture,North Studio 55,Maya,Kapoor,maya.kapoor@north-studio-55.example.com,,0,Check consent before introductory nurture,Engagement score 7,Prospect,0,,0,,,0,400,,,2026-11-11,,0,7,7,2026-11-16,2.0
+L0008,4,Subscriber,Marketing Nurture,Zen Finance 97,Arjun,Silva,arjun.silva@zen-finance-97.example.com,,0,Check consent before introductory nurture,Engagement score 5,Prospect,0,,0,,,0,650,,,2026-11-01,,0,5,5,2026-11-16,2.0
+L0013,4,Subscriber,Marketing Nurture,Zen Retail 14,Ethan,Smith,ethan.smith@zen-retail-14.example.com,,0,Check consent before introductory nurture,Engagement score 5,Prospect,0,,0,,,0,150,,,2026-10-21,,0,5,5,2026-11-16,2.0
+L0045,4,Subscriber,Marketing Nurture,North Foods 47,Lucas,Patel,lucas.patel@north-foods-47.example.com,,0,Check consent before introductory nurture,Engagement score 5,Prospect,0,,0,,,0,,,,2026-10-11,,0,5,5,2026-11-16,2.0
+L0090,4,Subscriber,Marketing Nurture,Zen Mobility 8,Rohan,Smith,rohan.smith@zen-mobility-8.example.com,,0,Check consent before introductory nurture,Engagement score 5,Prospect,0,,0,,,0,400,,,2026-11-02,,0,5,5,2026-11-16,2.0
+L0132,4,Subscriber,Marketing Nurture,Zen Studio 16,Aarav,Sharma,aarav.sharma@zen-studio-16.example.com,,0,Check consent before introductory nurture,Engagement score 5,Prospect,0,,0,,,0,1200,,,2026-10-13,,0,5,5,2026-11-16,2.0
+L0140,4,Subscriber,Marketing Nurture,Summit Mobility 74,Chloe,Fox,chloe.fox@summit-mobility-74.example.com,,0,Check consent before introductory nurture,Engagement score 5,Prospect,0,,0,,,0,1200,,,2026-11-07,,0,5,5,2026-11-16,2.0
+L0160,4,Subscriber,Marketing Nurture,Cedar Labs 84,Arjun,Khan,arjun.khan@cedar-labs-84.example.com,+919831212832,0,Check consent before introductory nurture,Engagement score 5,Prospect,0,,0,,,0,3000,,,2026-09-30,,0,5,5,2026-11-16,2.0
+L0161,4,Subscriber,Marketing Nurture,Summit Health 17,Lucas,Khan,lucas.khan@summit-health-17.example.com,,0,Check consent before introductory nurture,Engagement score 5,Prospect,0,,0,,,0,40,,,2026-09-23,,0,5,5,2026-11-16,2.0
+L0204,4,Subscriber,Marketing Nurture,Zen Logistics 34,Chloe,Kapoor,chloe.kapoor@zen-logistics-34.example.com,,0,Check consent before introductory nurture,Engagement score 5,Prospect,0,,0,,,0,40,,,2026-10-07,,0,5,5,2026-11-16,2.0
+L0017,4,Subscriber,Marketing Nurture,Orbit Health 9,Maya,Rossi,maya.rossi@orbit-health-9.example.com,+12755551878,0,Check consent before introductory nurture,Engagement score 4,Prospect,0,,0,,,0,400,,,2026-09-28,,0,4,4,2026-11-16,2.0
+L0020,4,Subscriber,Marketing Nurture,Orbit Health 61,Dev,Costa,dev.costa@orbit-health-61.example.com,+919864807553,0,Check consent before introductory nurture,Engagement score 4,Prospect,0,,0,,,0,250,,,2026-10-27,,0,4,4,2026-11-16,2.0
+L0068,4,Subscriber,Marketing Nurture,Nova Logistics 10,Dev,Walker,dev.walker@nova-logistics-10.example.com,,0,Check consent before introductory nurture,Engagement score 4,Prospect,0,,0,,,0,150,,,2026-11-01,,0,4,4,2026-11-16,2.0
+L0080,4,Subscriber,Marketing Nurture,Cedar Studio 96,Liam,Smith,liam.smith@cedar-studio-96.example.com,,0,Check consent before introductory nurture,Engagement score 4,Prospect,0,,0,,,0,150,,,2026-11-03,,0,4,4,2026-11-16,2.0
+L0095,4,Subscriber,Marketing Nurture,Orbit Logistics 43,Aarav,Kapoor,aarav.kapoor@orbit-logistics-43.example.com,,0,Check consent before introductory nurture,Engagement score 4,Prospect,0,,0,,,0,3000,,,2026-10-24,,0,4,4,2026-11-16,2.0
+L0107,4,Subscriber,Marketing Nurture,Zen Health 61,Dev,Roy,dev.roy@zen-health-61.example.com,,0,Check consent before introductory nurture,Engagement score 4,Prospect,0,,0,,,0,80,,,2026-11-07,,0,4,4,2026-11-16,2.0
+L0125,4,Subscriber,Marketing Nurture,Zen Finance 41,Noah,Roy,noah.roy@zen-finance-41.example.com,,0,Check consent before introductory nurture,Engagement score 4,Prospect,0,,0,,,0,400,,,2026-10-18,,0,4,4,2026-11-16,2.0
+L0156,4,Subscriber,Marketing Nurture,Bright Works 6,Kabir,Fox,kabir.fox@bright-works-6.example.com,,0,Check consent before introductory nurture,Engagement score 4,Prospect,0,,0,,,0,80,,,2026-10-26,,0,4,4,2026-11-16,2.0
+L0071,4,Subscriber,Marketing Nurture,Bright Foods 22,Dev,Kapoor,dev.kapoor@bright-foods-22.example.com,,0,Check consent before introductory nurture,Engagement score 2,Prospect,0,,0,,,0,40,,,2026-10-24,,0,2,2,2026-11-16,2.0
+L0091,4,Subscriber,Marketing Nurture,Orbit Finance 53,Isha,Das,isha.das@orbit-finance-53.example.com,,0,Check consent before introductory nurture,Engagement score 2,Prospect,0,,0,,,0,25,,,2026-10-03,,0,2,2,2026-11-16,2.0
+L0120,4,Subscriber,Marketing Nurture,Zen Systems 63,Hana,Patel,hana.patel@zen-systems-63.example.com,,0,Check consent before introductory nurture,Engagement score 2,Prospect,0,,0,,,0,3000,,,2026-10-22,,0,2,2,2026-11-16,2.0
+L0163,4,Subscriber,Marketing Nurture,Summit Systems 57,Arjun,Patel,arjun.patel@summit-systems-57.example.com,,0,Check consent before introductory nurture,Engagement score 2,Prospect,0,,0,,,0,400,,,2026-10-19,,0,2,2,2026-11-16,2.0
+L0166,4,Subscriber,Marketing Nurture,Zen Studio 27,Olivia,Rossi,olivia.rossi@zen-studio-27.example.com,,0,Check consent before introductory nurture,Engagement score 2,Prospect,0,,0,,,0,,,,2026-11-13,,0,2,2,2026-11-16,2.0
+L0169,4,Subscriber,Marketing Nurture,Zen Foods 53,Sofia,Brown,sofia.brown@zen-foods-53.example.com,+919854800838,0,Check consent before introductory nurture,Engagement score 2,Prospect,0,,0,,,0,12,,,2026-10-27,,0,2,2,2026-11-16,2.0
+L0170,4,Subscriber,Marketing Nurture,Blue Labs 25,Dev,Fox,dev.fox@blue-labs-25.example.com,,0,Check consent before introductory nurture,Engagement score 2,Prospect,0,,0,,,0,250,,,2026-10-13,,0,2,2,2026-11-16,2.0
+L0177,4,Subscriber,Marketing Nurture,Apex Works 83,Hana,Lee,hana.lee@apex-works-83.example.com,+919822151134,0,Check consent before introductory nurture,Engagement score 2,Prospect,0,,0,,,0,12,,,2026-10-19,,0,2,2,2026-11-16,2.0
+L0002,4,Subscriber,Marketing Nurture,Summit Finance 27,Priya,Fox,priya.fox@summit-finance-27.example.com,+919877834855,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,150,,,,,0,0,0,2026-11-16,2.0
+L0004,4,Subscriber,Marketing Nurture,Summit Systems 21,Omar,Costa,omar.costa@summit-systems-21.example.com,+12395558711,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,25,,,,,0,0,0,2026-11-16,2.0
+L0011,4,Subscriber,Marketing Nurture,Bright Works 24,Liam,Costa,liam.costa@bright-works-24.example.com,,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,12,,,,,0,0,0,2026-11-16,2.0
+L0014,4,Subscriber,Marketing Nurture,Cedar Labs 94,Kabir,Khan,kabir.khan@cedar-labs-94.example.com,,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,1200,,,,,0,0,0,2026-11-16,2.0
+L0024,4,Subscriber,Marketing Nurture,Blue Finance 8,Priya,Sharma,priya.sharma@blue-finance-8.example.com,,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,150,,,,,0,0,0,2026-11-16,2.0
+L0028,4,Subscriber,Marketing Nurture,Nova Mobility 49,Kabir,Singh,kabir.singh@nova-mobility-49.example.com,,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,,,,,,0,0,0,2026-11-16,2.0
+L0034,4,Suppressed,Marketing Nurture,Zen Works 68,Sofia,Iyer,,,1,Internal review only. Do not contact,Review only - do not contact,Prospect,0,,0,,,0,,,,2026-05-03,,0,0,0,2026-11-16,2.0
+L0042,4,Subscriber,Marketing Nurture,North Mobility 95,Chloe,Mehta,chloe.mehta@north-mobility-95.example.com,,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,250,,,,,0,0,0,2026-11-16,2.0
+L0043,4,Subscriber,Marketing Nurture,Summit Logistics 26,Maya,Iyer,maya.iyer@summit-logistics-26.example.com,,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,12,,,,,0,0,0,2026-11-16,2.0
+L0067,4,Subscriber,Marketing Nurture,Cedar Foods 49,Maya,Smith,maya.smith@cedar-foods-49.example.com,+12575551154,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,1200,,,,,0,0,0,2026-11-16,2.0
+L0086,4,Subscriber,Marketing Nurture,Blue Finance 55,Lucas,Garcia,lucas.garcia@blue-finance-55.example.com,+919880310522,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,150,,,,,0,0,0,2026-11-16,2.0
+L0087,4,Suppressed,Marketing Nurture,North Retail 95,Sofia,Roy,,,1,Internal review only. Do not contact,Review only - do not contact,Prospect,0,,0,,,0,,,,2026-04-24,,0,0,0,2026-11-16,2.0
+L0099,4,Suppressed,Marketing Nurture,North Logistics 51,Priya,Mehta,,,1,Internal review only. Do not contact,Review only - do not contact,Prospect,0,,0,,,0,3000,,,2026-06-17,,0,0,0,2026-11-16,2.0
+L0101,4,Subscriber,Marketing Nurture,Pioneer Mobility 87,Arjun,Roy,arjun.roy@pioneer-mobility-87.example.com,+13235558357,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,3000,,,,,0,0,0,2026-11-16,2.0
+L0127,4,Subscriber,Marketing Nurture,Orbit Labs 23,Arjun,Khan,arjun.khan@orbit-labs-23.example.com,,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,3000,,,,,0,0,0,2026-11-16,2.0
+L0137,4,Subscriber,Marketing Nurture,Orbit Retail 31,Isha,Brown,isha.brown@orbit-retail-31.example.com,+14115554755,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,80,,,,,0,0,0,2026-11-16,2.0
+L0146,4,Subscriber,Marketing Nurture,Blue Retail 59,Kabir,Mehta,kabir.mehta@blue-retail-59.example.com,,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,25,,,,,0,0,0,2026-11-16,2.0
+L0149,4,Subscriber,Marketing Nurture,Orbit Studio 20,Ethan,Kapoor,ethan.kapoor@orbit-studio-20.example.com,,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,3000,,,,,0,0,0,2026-11-16,2.0
+L0151,4,Suppressed,Marketing Nurture,Pioneer Studio 54,Dev,Nguyen,,,1,Internal review only. Do not contact,Review only - do not contact,Prospect,0,,0,,,0,25,,,2026-05-20,,0,0,0,2026-11-16,2.0
+L0155,4,Subscriber,Marketing Nurture,Apex Mobility 12,Lucas,Costa,lucas.costa@apex-mobility-12.example.com,,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,25,,,,,0,0,0,2026-11-16,2.0
+L0159,4,Subscriber,Marketing Nurture,Cedar Retail 74,Hana,Mehta,hana.mehta@cedar-retail-74.example.com,,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,40,,,,,0,0,0,2026-11-16,2.0
+L0167,4,Subscriber,Marketing Nurture,Pioneer Labs 59,Hana,Roy,hana.roy@pioneer-labs-59.example.com,,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,3000,,,,,0,0,0,2026-11-16,2.0
+L0188,4,Subscriber,Marketing Nurture,Cedar Finance 95,Liam,Brown,liam.brown@cedar-finance-95.example.com,,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,400,,,,,0,0,0,2026-11-16,2.0
+L0193,4,Subscriber,Marketing Nurture,Pioneer Retail 12,Isha,Roy,isha.roy@pioneer-retail-12.example.com,,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,400,,,,,0,0,0,2026-11-16,2.0
+L0198,4,Subscriber,Marketing Nurture,Pioneer Works 59,Dev,Kapoor,dev.kapoor@pioneer-works-59.example.com,,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,150,,,,,0,0,0,2026-11-16,2.0
+L0199,4,Suppressed,Marketing Nurture,Bright Studio 37,Isha,Fox,,,1,Internal review only. Do not contact,Review only - do not contact,Prospect,0,,0,,,0,40,,,2026-07-31,,0,0,0,2026-11-16,2.0
+L0201,4,Suppressed,Marketing Nurture,Cedar Retail 63,Liam,Kapoor,,,1,Internal review only. Do not contact,Review only - do not contact,Prospect,0,,0,,,0,250,,,2026-05-11,,0,0,0,2026-11-16,2.0
+L0206,4,Subscriber,Marketing Nurture,Orbit Health 15,Sofia,Costa,sofia.costa@orbit-health-15.example.com,,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,40,,,,,0,0,0,2026-11-16,2.0
+L0208,4,Subscriber,Marketing Nurture,North Labs 96,Chloe,Sharma,chloe.sharma@north-labs-96.example.com,,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,150,,,,,0,0,0,2026-11-16,2.0
+L0210,4,Suppressed,Marketing Nurture,North Works 87,Emma,Brown,,,1,Internal review only. Do not contact,Review only - do not contact,Prospect,0,,0,,,0,250,,,2026-06-26,,0,0,0,2026-11-16,2.0
+L0215,4,Suppressed,Marketing Nurture,Zen Finance 35,Dev,Garcia,,,1,Internal review only. Do not contact,Review only - do not contact,Prospect,0,,0,,,0,25,,,2026-06-05,,0,0,0,2026-11-16,2.0
+L0216,4,Suppressed,Marketing Nurture,Orbit Systems 82,Nina,Brown,,,1,Internal review only. Do not contact,Review only - do not contact,Prospect,0,,0,,,0,1200,,,2026-07-23,,0,0,0,2026-11-16,2.0
+L0225,4,Subscriber,Marketing Nurture,Orbit Logistics 57,Emma,Garcia,emma.garcia@orbit-logistics-57.example.com,,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,250,,,,,0,0,0,2026-11-16,2.0
+L0230,4,Suppressed,Marketing Nurture,Zen Systems 44,Kabir,Das,,,1,Internal review only. Do not contact,Review only - do not contact,Prospect,0,,0,,,0,40,,,2026-02-22,,0,0,0,2026-11-16,2.0
+L0231,4,Subscriber,Marketing Nurture,Nova Mobility 79,Hana,Walker,hana.walker@nova-mobility-79.example.com,,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,250,,,,,0,0,0,2026-11-16,2.0
+L0235,4,Subscriber,Marketing Nurture,Bright Studio 78,Olivia,Rossi,olivia.rossi@bright-studio-78.example.com,+919816767531,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,25,,,,,0,0,0,2026-11-16,2.0
+L0236,4,Subscriber,Marketing Nurture,Apex Labs 94,Sofia,Brown,sofia.brown@apex-labs-94.example.com,,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,150,,,,,0,0,0,2026-11-16,2.0
+L0238,4,Subscriber,Marketing Nurture,Pioneer Finance 4,Emma,Das,emma.das@pioneer-finance-4.example.com,+919829539994,0,Check consent before introductory nurture,Engagement score 0,Prospect,0,,0,,,0,650,,,,,0,0,0,2026-11-16,2.0

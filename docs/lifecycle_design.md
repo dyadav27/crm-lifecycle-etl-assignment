@@ -5,7 +5,7 @@ Work at the person level. Apply the first matching row, so one person has one ow
 | Stage | Entry rule | Team and priority | Why |
 |---|---|---|---|
 | Support escalation | Escalated ticket of any severity or non-closed High ticket | Service 1 | Resolve the issue before commercial outreach |
-| Renewal due | Any active contract ends in 0-30 days inclusive | Renewals 1 | Prevent a lapse |
+| Renewal due | Any active contract ends in 0-30 days inclusive | Renewals 1 within 7 days, otherwise 2 | Prevent a lapse |
 | New customer | Active contract and first purchase within 30 days inclusive | Onboarding 2 | Help with adoption |
 | Active customer | Any other active contract | Account Management 3 | Maintain the relationship |
 | Lapsed customer | Orders exist but every contract has ended | Win-back 2 | Recover a former subscriber |
@@ -21,7 +21,13 @@ Sales means Enterprise Sales for 500+ employees or an open deal of at least $50,
 
 ## Scoring
 
-Sum distinct accepted activity IDs from today and the preceding 89 days. Email opens (2) and visits (5) are weak signals. Calls (15) may be outbound. Forms (20) show deliberate interest, meetings (35) require time, and a demo request (60) deserves direct follow-up. A form and a visit qualify for nurture. A meeting and form alone fall just short of sales qualification.
+Sum distinct accepted activity IDs from today and the preceding 89 days. Email opens (2) and visits (5) are weak signals. Cap them together at 20, below the MQL threshold, so passive browsing alone cannot qualify someone. Calls (15) may be outbound. Forms (20) show deliberate interest, meetings (35) require time, and a demo request (60) deserves direct follow-up. A form and a visit qualify for nurture. A meeting and form alone fall just short of sales qualification.
+
+## Ownership and outreach
+
+Keep relationship and renewal exposure separate from today's assignment. A commercial hold blocks selling during urgent support or disqualification. Suppressed prospects have blank contact fields in Marketing. Service retains contact details for case resolution. No flag here establishes consent. Check the consent system before sending campaigns.
+
+P1 means act first, P2 prompt follow-up, P3 routine review and P4 low-touch or internal review. Within a priority, Service works oldest urgent cases first, Renewals earliest expiries, sales opportunities earliest expected closes and SQLs most recent activity. Spend and engagement break remaining ties.
 
 ## Questions for the business
 

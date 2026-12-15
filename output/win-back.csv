@@ -1,16 +1,16 @@
-lead_id,score,stage,team,priority,reason,ltv,renewal_days,sql_plus,first_name,last_name,email,phone,company
-L0029,7,Lapsed customer,Win-back,2,All contracts expired,120000,,1,Priya,Costa,priya.costa@north-labs-6.example.com,+919850851122,North Labs 6
-L0130,7,Lapsed customer,Win-back,2,All contracts expired,120000,,1,Zara,Patel,zara.patel@bright-mobility-76.example.com,+919828082355,Bright Mobility 76
-L0100,5,Lapsed customer,Win-back,2,All contracts expired,120000,,1,Lucas,Smith,lucas.smith@pioneer-foods-24.example.com,,Pioneer Foods 24
-L0200,32,Lapsed customer,Win-back,2,All contracts expired,60000,,1,Noah,Das,noah.das@apex-labs-1.example.com,,Apex Labs 1
-L0144,42,Lapsed customer,Win-back,2,All contracts expired,24000,,1,Aarav,Silva,aarav.silva@apex-retail-53.example.com,+16045555094,Apex Retail 53
-L0116,15,Lapsed customer,Win-back,2,All contracts expired,24000,,1,Kabir,Müller,kabir.muller@pioneer-mobility-77.example.com,+919898203489,Pioneer Mobility 77
-L0065,0,Lapsed customer,Win-back,2,All contracts expired,24000,,1,Noah,Brown,noah.brown@apex-retail-49.example.com,,Apex Retail 49
-L0203,72,Lapsed customer,Win-back,2,All contracts expired,12000,,1,Noah,Brown,noah.brown@bright-foods-38.example.com,,Bright Foods 38
-L0196,10,Lapsed customer,Win-back,2,All contracts expired,12000,,1,Maya,Kapoor,maya.kapoor@apex-logistics-15.example.com,,Apex Logistics 15
-L0039,2,Lapsed customer,Win-back,2,All contracts expired,12000,,1,Priya,Das,priya.das@summit-studio-31.example.com,,Summit Studio 31
-L0129,2,Lapsed customer,Win-back,2,All contracts expired,12000,,1,Arjun,Rossi,arjun.rossi@cedar-retail-67.example.com,,Cedar Retail 67
-L0073,100,Lapsed customer,Win-back,2,All contracts expired,5000,,1,Nina,Roy,nina.roy@summit-finance-49.example.com,+15735552865,Summit Finance 49
-L0187,20,Lapsed customer,Win-back,2,All contracts expired,5000,,1,Dev,Mehta,dev.mehta@orbit-foods-9.example.com,,Orbit Foods 9
-L0165,15,Lapsed customer,Win-back,2,All contracts expired,5000,,1,Arjun,Fox,arjun.fox@bright-foods-71.example.com,,Bright Foods 71
-L0111,5,Lapsed customer,Win-back,2,All contracts expired,5000,,1,Hana,Brown,hana.brown@nova-studio-26.example.com,+919864996550,Nova Studio 26
+lead_id,priority,stage,team,company,first_name,last_name,email,phone,commercial_hold,next_action,reason,relationship,open_tickets,ticket_age,renewal_due,renewal_days,next_expiry,ltv,company_size,largest_deal,next_close,last_activity,last_demo,intent_points,passive_points,score,as_of,rule_version
+L0029,2,Lapsed customer,Win-back,North Labs 6,Priya,Costa,priya.costa@north-labs-6.example.com,+919850851122,0,Review lapse reason before win-back,All contracts expired,Former customer,0,,0,,,120000,12,,,2026-09-20,,0,7,7,2026-11-16,2.0
+L0130,2,Lapsed customer,Win-back,Bright Mobility 76,Zara,Patel,zara.patel@bright-mobility-76.example.com,+919828082355,0,Review lapse reason before win-back,All contracts expired,Former customer,0,,0,,,120000,40,,,2026-10-25,,0,7,7,2026-11-16,2.0
+L0100,2,Lapsed customer,Win-back,Pioneer Foods 24,Lucas,Smith,lucas.smith@pioneer-foods-24.example.com,,0,Review lapse reason before win-back,All contracts expired,Former customer,0,,0,,,120000,,,,2026-09-08,,0,5,5,2026-11-16,2.0
+L0200,2,Lapsed customer,Win-back,Apex Labs 1,Noah,Das,noah.das@apex-labs-1.example.com,,0,Review lapse reason before win-back,All contracts expired,Former customer,0,,0,,,60000,1200,,,2026-10-01,,30,2,32,2026-11-16,2.0
+L0144,2,Lapsed customer,Win-back,Apex Retail 53,Aarav,Silva,aarav.silva@apex-retail-53.example.com,,0,Review lapse reason before win-back,All contracts expired,Former customer,0,,0,,,24000,1200,,,2026-11-07,,35,7,42,2026-11-16,2.0
+L0116,2,Lapsed customer,Win-back,Pioneer Mobility 77,Kabir,Müller,kabir.muller@pioneer-mobility-77.example.com,+919898203489,0,Review lapse reason before win-back,All contracts expired,Former customer,0,,0,,,24000,650,,,2026-09-26,,15,0,15,2026-11-16,2.0
+L0065,2,Lapsed customer,Win-back,Apex Retail 49,Noah,Brown,noah.brown@apex-retail-49.example.com,,0,Review lapse reason before win-back,All contracts expired,Former customer,0,,0,,,24000,3000,,,2026-07-31,,0,0,0,2026-11-16,2.0
+L0203,2,Lapsed customer,Win-back,Bright Foods 38,Noah,Brown,noah.brown@bright-foods-38.example.com,,0,Review lapse reason before win-back,All contracts expired,Former customer,0,,0,,,12000,1200,,,2026-11-07,,70,2,72,2026-11-16,2.0
+L0196,2,Lapsed customer,Win-back,Apex Logistics 15,Maya,Kapoor,maya.kapoor@apex-logistics-15.example.com,,0,Check outstanding ticket first. Review lapse reason before win-back,All contracts expired,Former customer,1,,0,,,12000,400,,,2026-10-12,,0,10,10,2026-11-16,2.0
+L0039,2,Lapsed customer,Win-back,Summit Studio 31,Priya,Das,priya.das@summit-studio-31.example.com,,0,Review lapse reason before win-back,All contracts expired,Former customer,0,,0,,,12000,150,,,2026-09-10,,0,2,2,2026-11-16,2.0
+L0129,2,Lapsed customer,Win-back,Cedar Retail 67,Arjun,Rossi,arjun.rossi@cedar-retail-67.example.com,,0,Review lapse reason before win-back,All contracts expired,Former customer,0,,0,,,12000,400,,,2026-09-23,,0,2,2,2026-11-16,2.0
+L0073,2,Lapsed customer,Win-back,Summit Finance 49,Nina,Roy,nina.roy@summit-finance-49.example.com,,0,Review lapse reason before win-back,All contracts expired,Former customer,0,,0,,,5000,150,,,2026-11-06,,100,0,100,2026-11-16,2.0
+L0187,2,Lapsed customer,Win-back,Orbit Foods 9,Dev,Mehta,dev.mehta@orbit-foods-9.example.com,,0,Check outstanding ticket first. Review lapse reason before win-back,All contracts expired,Former customer,1,,0,,,5000,1200,,,2026-11-13,,15,5,20,2026-11-16,2.0
+L0165,2,Lapsed customer,Win-back,Bright Foods 71,Arjun,Fox,arjun.fox@bright-foods-71.example.com,,0,Review lapse reason before win-back,All contracts expired,Former customer,0,,0,,,5000,400,,,2026-09-18,,15,0,15,2026-11-16,2.0
+L0111,2,Lapsed customer,Win-back,Nova Studio 26,Hana,Brown,hana.brown@nova-studio-26.example.com,+919864996550,0,Review lapse reason before win-back,All contracts expired,Former customer,0,,0,,,5000,250,,,2026-08-25,,0,5,5,2026-11-16,2.0

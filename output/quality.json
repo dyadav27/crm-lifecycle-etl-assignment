@@ -1,0 +1,57 @@
+{
+  "as_of": "2026-11-16",
+  "counts": {
+    "activities": {
+      "loaded": 942,
+      "merged": 0,
+      "raw": 963,
+      "rejected": 21
+    },
+    "leads": {
+      "loaded": 240,
+      "merged": 10,
+      "raw": 259,
+      "rejected": 9
+    },
+    "opportunities": {
+      "loaded": 99,
+      "merged": 0,
+      "raw": 99,
+      "rejected": 0
+    },
+    "orders": {
+      "loaded": 66,
+      "merged": 0,
+      "raw": 68,
+      "rejected": 2
+    },
+    "tickets": {
+      "loaded": 81,
+      "merged": 0,
+      "raw": 82,
+      "rejected": 1
+    }
+  },
+  "passive_capped": 22,
+  "teams": {
+    "Account Management": 20,
+    "Enterprise Sales": 25,
+    "Inside Sales": 54,
+    "Marketing Nurture": 82,
+    "Onboarding": 15,
+    "Reactivation": 17,
+    "Renewals": 5,
+    "Service": 7,
+    "Win-back": 15
+  },
+  "version": "2.0",
+  "warnings": {
+    "activity_date before CRM creation": 59,
+    "close_date before CRM creation": 33,
+    "missing or invalid company_size": 12,
+    "missing or invalid phone": 63,
+    "opened_date before CRM creation": 20,
+    "order_date before CRM creation": 36,
+    "unverified phone": 97
+  }
+}

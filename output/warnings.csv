@@ -1,0 +1,321 @@
+lead_id,record,issue,value
+L0017,A00048,activity_date before CRM creation,2026-09-27
+L0017,A00049,activity_date before CRM creation,2026-09-28
+L0034,A00106,activity_date before CRM creation,2026-04-20
+L0034,A00107,activity_date before CRM creation,2026-05-03
+L0046,A00153,activity_date before CRM creation,2026-10-02
+L0047,A00155,activity_date before CRM creation,2026-09-18
+L0048,A00157,activity_date before CRM creation,2026-09-24
+L0048,A00165,activity_date before CRM creation,2026-09-18
+L0048,A00166,activity_date before CRM creation,2026-09-23
+L0052,A00192,activity_date before CRM creation,2026-10-08
+L0074,A00273,activity_date before CRM creation,2026-09-27
+L0074,A00274,activity_date before CRM creation,2026-10-02
+L0074,A00277,activity_date before CRM creation,2026-09-18
+L0074,A00279,activity_date before CRM creation,2026-09-30
+L0074,A00281,activity_date before CRM creation,2026-09-26
+L0084,A00341,activity_date before CRM creation,2025-12-18
+L0087,A00351,activity_date before CRM creation,2026-04-24
+L0089,A00359,activity_date before CRM creation,2026-10-18
+L0091,A00362,activity_date before CRM creation,2026-10-03
+L0094,A00371,activity_date before CRM creation,2026-10-09
+L0094,A00372,activity_date before CRM creation,2026-10-02
+L0094,A00373,activity_date before CRM creation,2026-10-09
+L0094,A00374,activity_date before CRM creation,2026-10-10
+L0094,A00375,activity_date before CRM creation,2026-10-10
+L0095,A00378,activity_date before CRM creation,2026-09-23
+L0102,A00401,activity_date before CRM creation,2026-09-04
+L0112,A00457,activity_date before CRM creation,2026-09-20
+L0115,A00471,activity_date before CRM creation,2025-11-18
+L0151,A00606,activity_date before CRM creation,2026-04-17
+L0153,A00614,activity_date before CRM creation,2026-10-08
+L0153,A00615,activity_date before CRM creation,2026-10-06
+L0154,A00624,activity_date before CRM creation,2026-10-10
+L0154,A00625,activity_date before CRM creation,2026-10-07
+L0156,A00626,activity_date before CRM creation,2026-09-25
+L0156,A00627,activity_date before CRM creation,2026-10-26
+L0160,A00643,activity_date before CRM creation,2026-09-30
+L0161,A00644,activity_date before CRM creation,2026-09-23
+L0169,A00657,activity_date before CRM creation,2026-10-27
+L0170,A00658,activity_date before CRM creation,2026-10-13
+L0171,A00659,activity_date before CRM creation,2025-12-29
+L0175,A00678,activity_date before CRM creation,2026-08-16
+L0178,A00685,activity_date before CRM creation,2026-10-02
+L0178,A00686,activity_date before CRM creation,2026-10-06
+L0178,A00689,activity_date before CRM creation,2026-10-04
+L0179,A00692,activity_date before CRM creation,2026-10-02
+L0199,A00780,activity_date before CRM creation,2026-05-12
+L0204,A00790,activity_date before CRM creation,2026-10-07
+L0210,A00816,activity_date before CRM creation,2026-05-14
+L0210,A00817,activity_date before CRM creation,2026-04-27
+L0212,A00827,activity_date before CRM creation,2026-08-21
+L0219,A00857,activity_date before CRM creation,2026-10-06
+L0220,A00863,activity_date before CRM creation,2026-09-27
+L0220,A00864,activity_date before CRM creation,2026-09-28
+L0220,A00865,activity_date before CRM creation,2026-10-08
+L0220,A00866,activity_date before CRM creation,2026-09-26
+L0221,A00867,activity_date before CRM creation,2026-06-19
+L0229,A00897,activity_date before CRM creation,2026-09-24
+L0230,A00899,activity_date before CRM creation,2026-02-22
+L0232,A00901,activity_date before CRM creation,2026-10-10
+L0006,O00003,order_date before CRM creation,2026-04-05
+L0019,O00005,order_date before CRM creation,2025-12-25
+L0021,O00006,order_date before CRM creation,2026-01-04
+L0029,O00008,order_date before CRM creation,2025-04-06
+L0032,O00011,order_date before CRM creation,2026-04-10
+L0037,O00012,order_date before CRM creation,2025-02-21
+L0039,O00014,order_date before CRM creation,2025-07-27
+L0058,O00019,order_date before CRM creation,2025-07-06
+L0058,O00020,order_date before CRM creation,2026-07-06
+L0065,O00023,order_date before CRM creation,2025-08-12
+L0066,O00024,order_date before CRM creation,2025-11-22
+L0073,O00025,order_date before CRM creation,2025-03-15
+L0093,O00028,order_date before CRM creation,2025-11-23
+L0100,O00029,order_date before CRM creation,2025-10-06
+L0102,O00030,order_date before CRM creation,2026-04-10
+L0103,O00031,order_date before CRM creation,2025-06-04
+L0111,O00034,order_date before CRM creation,2025-09-22
+L0116,O00035,order_date before CRM creation,2025-01-30
+L0129,O00040,order_date before CRM creation,2025-09-28
+L0130,O00041,order_date before CRM creation,2025-04-13
+L0133,O00042,order_date before CRM creation,2025-09-07
+L0138,O00043,order_date before CRM creation,2025-11-24
+L0139,O00044,order_date before CRM creation,2025-12-15
+L0144,O00045,order_date before CRM creation,2025-09-27
+L0148,O00046,order_date before CRM creation,2025-03-06
+L0165,O00050,order_date before CRM creation,2025-04-06
+L0174,O00052,order_date before CRM creation,2025-11-27
+L0175,O00053,order_date before CRM creation,2025-11-28
+L0187,O00056,order_date before CRM creation,2025-04-13
+L0196,O00057,order_date before CRM creation,2025-08-28
+L0200,O00058,order_date before CRM creation,2025-05-17
+L0203,O00059,order_date before CRM creation,2025-06-25
+L0212,O00060,order_date before CRM creation,2025-12-26
+L0218,O00061,order_date before CRM creation,2025-05-22
+L0224,O00063,order_date before CRM creation,2026-02-28
+L0228,O00064,order_date before CRM creation,2025-08-03
+L0019,T00008,opened_date before CRM creation,2026-02-09
+L0021,T00009,opened_date before CRM creation,2026-05-21
+L0021,T00010,opened_date before CRM creation,2026-02-08
+L0032,T00014,opened_date before CRM creation,2026-06-14
+L0041,T00021,opened_date before CRM creation,2026-02-09
+L0075,T00030,opened_date before CRM creation,2026-02-15
+L0093,T00032,opened_date before CRM creation,2026-02-01
+L0093,T00033,opened_date before CRM creation,2026-01-23
+L0102,T00034,opened_date before CRM creation,2026-03-11
+L0116,T00039,opened_date before CRM creation,2026-02-15
+L0144,T00054,opened_date before CRM creation,2026-01-29
+L0152,T00058,opened_date before CRM creation,2026-08-21
+L0165,T00061,opened_date before CRM creation,2026-01-28
+L0165,T00062,opened_date before CRM creation,2026-02-06
+L0175,T00064,opened_date before CRM creation,2026-03-16
+L0187,T00068,opened_date before CRM creation,2026-08-02
+L0187,T00069,opened_date before CRM creation,2026-08-19
+L0196,T00071,opened_date before CRM creation,2026-04-14
+L0203,T00073,opened_date before CRM creation,2026-05-28
+L0228,T00078,opened_date before CRM creation,2026-07-23
+L0006,P00003,close_date before CRM creation,2026-04-05
+L0019,P00007,close_date before CRM creation,2025-12-25
+L0021,P00008,close_date before CRM creation,2026-01-04
+L0029,P00011,close_date before CRM creation,2025-04-06
+L0032,P00014,close_date before CRM creation,2026-04-10
+L0037,P00018,close_date before CRM creation,2025-02-21
+L0039,P00020,close_date before CRM creation,2025-07-27
+L0058,P00026,close_date before CRM creation,2026-07-06
+L0065,P00031,close_date before CRM creation,2025-08-12
+L0066,P00032,close_date before CRM creation,2025-11-22
+L0073,P00033,close_date before CRM creation,2025-03-15
+L0093,P00039,close_date before CRM creation,2025-11-23
+L0100,P00043,close_date before CRM creation,2025-10-06
+L0102,P00044,close_date before CRM creation,2026-04-10
+L0111,P00049,close_date before CRM creation,2025-09-22
+L0116,P00050,close_date before CRM creation,2025-01-30
+L0129,P00057,close_date before CRM creation,2025-09-28
+L0130,P00058,close_date before CRM creation,2025-04-13
+L0133,P00059,close_date before CRM creation,2025-09-07
+L0138,P00061,close_date before CRM creation,2025-11-24
+L0139,P00062,close_date before CRM creation,2025-12-15
+L0144,P00064,close_date before CRM creation,2025-09-27
+L0165,P00071,close_date before CRM creation,2025-04-06
+L0174,P00074,close_date before CRM creation,2025-11-27
+L0175,P00075,close_date before CRM creation,2025-11-28
+L0187,P00079,close_date before CRM creation,2025-04-13
+L0196,P00080,close_date before CRM creation,2025-08-28
+L0199,P00082,close_date before CRM creation,2026-06-03
+L0200,P00083,close_date before CRM creation,2025-05-17
+L0203,P00085,close_date before CRM creation,2025-06-25
+L0212,P00086,close_date before CRM creation,2025-12-26
+L0224,P00093,close_date before CRM creation,2026-02-28
+L0228,P00095,close_date before CRM creation,2025-08-03
+L0005,L0005,missing or invalid phone,
+L0006,L0006,unverified phone,12345
+L0007,L0007,unverified phone,12345
+L0008,L0008,unverified phone,12345
+L0009,L0009,missing or invalid phone,
+L0010,L0010,unverified phone,12345
+L0011,L0011,unverified phone,(588) 555-6363
+L0013,L0013,missing or invalid phone,
+L0014,L0014,unverified phone,12345
+L0015,L0015,unverified phone,12345
+L0016,L0016,missing or invalid phone,
+L0018,L0018,unverified phone,(957) 555-2625
+L0019,L0019,unverified phone,12345
+L0021,L0021,unverified phone,12345
+L0023,L0023,unverified phone,12345
+L0023,L0023,missing or invalid company_size,
+L0024,L0024,unverified phone,(583) 555-8056
+L0025,L0025,missing or invalid phone,
+L0026,L0026,unverified phone,12345
+L0027,L0027,unverified phone,(679) 555-2233
+L0028,L0028,unverified phone,12345
+L0028,L0028,missing or invalid company_size,
+L0031,L0031,missing or invalid phone,
+L0034,L0034,missing or invalid company_size,
+L0037,L0037,unverified phone,12345
+L0038,L0038,missing or invalid phone,
+L0039,L0039,unverified phone,12345
+L0040,L0040,unverified phone,12345
+L0042,L0042,missing or invalid phone,
+L0043,L0043,unverified phone,12345
+L0044,L0044,unverified phone,12345
+L0045,L0045,unverified phone,12345
+L0045,L0045,missing or invalid company_size,
+L0046,L0046,missing or invalid phone,
+L0048,L0048,unverified phone,12345
+L0050,L0050,missing or invalid phone,
+L0051,L0051,missing or invalid phone,
+L0052,L0052,unverified phone,(246) 555-1637
+L0054,L0054,missing or invalid phone,
+L0055,L0055,missing or invalid phone,
+L0056,L0056,unverified phone,(448) 555-1831
+L0057,L0057,missing or invalid phone,
+L0058,L0058,missing or invalid phone,
+L0059,L0059,unverified phone,12345
+L0061,L0061,unverified phone,(899) 555-9835
+L0062,L0062,unverified phone,12345
+L0063,L0063,missing or invalid phone,
+L0064,L0064,unverified phone,(215) 555-4470
+L0065,L0065,missing or invalid phone,
+L0066,L0066,unverified phone,12345
+L0068,L0068,unverified phone,(777) 555-1539
+L0070,L0070,missing or invalid phone,
+L0071,L0071,unverified phone,12345
+L0072,L0072,missing or invalid phone,
+L0073,L0073,unverified phone,(573) 555-2865
+L0074,L0074,unverified phone,12345
+L0076,L0076,missing or invalid phone,
+L0077,L0077,unverified phone,12345
+L0078,L0078,missing or invalid phone,
+L0080,L0080,missing or invalid phone,
+L0081,L0081,missing or invalid company_size,
+L0082,L0082,unverified phone,12345
+L0084,L0084,missing or invalid company_size,
+L0085,L0085,missing or invalid phone,
+L0087,L0087,unverified phone,(245) 555-1201
+L0087,L0087,missing or invalid company_size,
+L0088,L0088,unverified phone,12345
+L0088,L0088,missing or invalid company_size,
+L0090,L0090,missing or invalid phone,
+L0091,L0091,unverified phone,12345
+L0092,L0092,missing or invalid phone,
+L0093,L0093,unverified phone,12345
+L0095,L0095,unverified phone,(333) 555-6582
+L0096,L0096,unverified phone,12345
+L0097,L0097,missing or invalid phone,
+L0100,L0100,unverified phone,12345
+L0100,L0100,missing or invalid company_size,
+L0102,L0102,unverified phone,12345
+L0105,L0105,missing or invalid phone,
+L0106,L0106,missing or invalid phone,
+L0107,L0107,missing or invalid phone,
+L0108,L0108,unverified phone,(979) 555-3762
+L0109,L0109,unverified phone,12345
+L0112,L0112,missing or invalid phone,
+L0113,L0113,unverified phone,12345
+L0114,L0114,unverified phone,12345
+L0118,L0118,unverified phone,12345
+L0120,L0120,missing or invalid phone,
+L0122,L0122,unverified phone,12345
+L0124,L0124,unverified phone,(426) 555-5140
+L0125,L0125,unverified phone,(204) 555-6131
+L0127,L0127,unverified phone,12345
+L0129,L0129,unverified phone,12345
+L0132,L0132,missing or invalid phone,
+L0133,L0133,missing or invalid phone,
+L0134,L0134,missing or invalid phone,
+L0135,L0135,unverified phone,12345
+L0138,L0138,missing or invalid phone,
+L0140,L0140,missing or invalid phone,
+L0141,L0141,missing or invalid phone,
+L0144,L0144,unverified phone,(604) 555-5094
+L0145,L0145,missing or invalid phone,
+L0146,L0146,unverified phone,12345
+L0148,L0148,missing or invalid phone,
+L0149,L0149,missing or invalid phone,
+L0151,L0151,unverified phone,12345
+L0152,L0152,missing or invalid phone,
+L0154,L0154,unverified phone,12345
+L0155,L0155,missing or invalid phone,
+L0156,L0156,unverified phone,(901) 555-7124
+L0157,L0157,unverified phone,12345
+L0158,L0158,missing or invalid company_size,
+L0159,L0159,unverified phone,12345
+L0161,L0161,unverified phone,(980) 555-5372
+L0163,L0163,unverified phone,(492) 555-8558
+L0165,L0165,missing or invalid phone,
+L0166,L0166,missing or invalid phone,
+L0166,L0166,missing or invalid company_size,
+L0167,L0167,missing or invalid phone,
+L0170,L0170,unverified phone,12345
+L0172,L0172,missing or invalid phone,
+L0173,L0173,missing or invalid phone,
+L0174,L0174,missing or invalid phone,
+L0175,L0175,missing or invalid phone,
+L0176,L0176,unverified phone,(757) 555-4869
+L0178,L0178,unverified phone,12345
+L0179,L0179,unverified phone,(863) 555-1257
+L0181,L0181,missing or invalid phone,
+L0182,L0182,unverified phone,12345
+L0183,L0183,unverified phone,12345
+L0187,L0187,unverified phone,12345
+L0188,L0188,unverified phone,(323) 555-9943
+L0190,L0190,unverified phone,(661) 555-7750
+L0191,L0191,unverified phone,12345
+L0192,L0192,unverified phone,(404) 555-7152
+L0193,L0193,unverified phone,12345
+L0195,L0195,unverified phone,12345
+L0196,L0196,missing or invalid phone,
+L0198,L0198,unverified phone,(335) 555-6021
+L0200,L0200,unverified phone,12345
+L0202,L0202,unverified phone,12345
+L0203,L0203,missing or invalid phone,
+L0204,L0204,missing or invalid phone,
+L0205,L0205,missing or invalid phone,
+L0206,L0206,missing or invalid phone,
+L0207,L0207,unverified phone,12345
+L0208,L0208,unverified phone,(556) 555-6770
+L0209,L0209,missing or invalid phone,
+L0211,L0211,unverified phone,12345
+L0212,L0212,unverified phone,12345
+L0213,L0213,unverified phone,(804) 555-1739
+L0214,L0214,missing or invalid phone,
+L0215,L0215,unverified phone,12345
+L0217,L0217,unverified phone,(632) 555-1606
+L0218,L0218,missing or invalid phone,
+L0220,L0220,unverified phone,12345
+L0221,L0221,missing or invalid phone,
+L0222,L0222,unverified phone,12345
+L0223,L0223,unverified phone,(210) 555-8682
+L0224,L0224,unverified phone,12345
+L0225,L0225,unverified phone,12345
+L0227,L0227,unverified phone,12345
+L0228,L0228,unverified phone,12345
+L0229,L0229,missing or invalid phone,
+L0230,L0230,missing or invalid phone,
+L0231,L0231,unverified phone,(509) 555-2435
+L0232,L0232,unverified phone,(988) 555-8592
+L0234,L0234,unverified phone,12345
+L0236,L0236,unverified phone,12345
+L0237,L0237,missing or invalid phone,
+L0239,L0239,missing or invalid phone,
+L0239,L0239,missing or invalid company_size,

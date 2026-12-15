@@ -3,11 +3,11 @@ SELECT stage, count(*) AS leads FROM routes GROUP BY stage ORDER BY leads DESC, 
 SELECT team, priority, count(*) AS leads FROM routes GROUP BY team, priority ORDER BY team, priority;
 
 SELECT count(*) AS due_customers, sum(ltv) AS renewal_ltv_usd
-FROM routes WHERE renewal_days BETWEEN 0 AND 30;
+FROM routes WHERE renewal_due=1;
 
 SELECT source, sum(sql_plus) AS qualified, count(*) AS total,
        round(100.0 * avg(sql_plus), 2) AS pct_sql_plus
-FROM leads JOIN routes USING(lead_id) GROUP BY source ORDER BY pct_sql_plus DESC, source;
+FROM routes GROUP BY source ORDER BY pct_sql_plus DESC, source;
 
 SELECT r.lead_id, l.company, r.ltv, count(*) AS unresolved_high
 FROM routes r JOIN leads l USING(lead_id) JOIN tickets t USING(lead_id)
@@ -39,7 +39,8 @@ GROUP BY r.lead_id, l.company, r.ltv ORDER BY r.ltv DESC, r.lead_id;
 -- Marketing Nurture | 4 | 81
 -- Onboarding | 2 | 15
 -- Reactivation | 3 | 17
--- Renewals | 1 | 5
+-- Renewals | 1 | 3
+-- Renewals | 2 | 2
 -- Service | 1 | 7
 -- Win-back | 2 | 15
 --

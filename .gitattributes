@@ -2,3 +2,5 @@
 *.py text eol=lf
 *.sql text eol=lf
 *.md text eol=lf
+*.json text eol=lf
+output/*.txt text eol=lf

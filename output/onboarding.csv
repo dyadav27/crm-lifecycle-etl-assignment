@@ -1,16 +1,16 @@
-lead_id,score,stage,team,priority,reason,ltv,renewal_days,sql_plus,first_name,last_name,email,phone,company
-L0092,50,New customer,Onboarding,2,First purchase 20 days ago,120000,345,1,Noah,Smith,noah.smith@summit-finance-51.example.com,,Summit Finance 51
-L0049,42,New customer,Onboarding,2,First purchase 22 days ago,120000,343,1,Priya,Smith,priya.smith@nova-retail-82.example.com,+919846836194,Nova Retail 82
-L0119,7,New customer,Onboarding,2,First purchase 9 days ago,120000,356,1,Omar,Silva,omar.silva@blue-logistics-96.example.com,+18355558259,Blue Logistics 96
-L0055,0,New customer,Onboarding,2,First purchase 15 days ago,120000,350,1,Olivia,Iyer,olivia.iyer@summit-systems-99.example.com,,Summit Systems 99
-L0056,55,New customer,Onboarding,2,First purchase 6 days ago,60000,359,1,Olivia,Rossi,olivia.rossi@bright-health-79.example.com,+14485551831,Bright Health 79
-L0038,40,New customer,Onboarding,2,First purchase 19 days ago,60000,346,1,Noah,Singh,noah.singh@nova-foods-17.example.com,,Nova Foods 17
-L0062,22,New customer,Onboarding,2,First purchase 17 days ago,60000,348,1,Maya,Costa,maya.costa@zen-logistics-31.example.com,,Zen Logistics 31
-L0015,57,New customer,Onboarding,2,First purchase 20 days ago,24000,345,1,Kabir,Roy,kabir.roy@zen-foods-44.example.com,,Zen Foods 44
-L0030,25,New customer,Onboarding,2,First purchase 7 days ago,24000,358,1,Kabir,Smith,kabir.smith@summit-mobility-3.example.com,+14495553063,Summit Mobility 3
-L0106,25,New customer,Onboarding,2,First purchase 19 days ago,24000,346,1,Priya,Rossi,priya.rossi@cedar-foods-50.example.com,,Cedar Foods 50
-L0152,50,New customer,Onboarding,2,First purchase 9 days ago,12000,356,1,Rohan,Silva,rohan.silva@nova-finance-58.example.com,,Nova Finance 58
-L0075,40,New customer,Onboarding,2,First purchase 13 days ago,12000,352,1,Kabir,Das,kabir.das@apex-health-39.example.com,+919825446483,Apex Health 39
-L0162,37,New customer,Onboarding,2,First purchase 5 days ago,12000,360,1,Rohan,Walker,rohan.walker@orbit-labs-21.example.com,+919840369856,Orbit Labs 21
-L0001,45,New customer,Onboarding,2,First purchase 17 days ago,5000,348,1,Emma,Roy,emma.roy@zen-studio-41.example.com,+18855556147,Zen Studio 41
-L0240,10,New customer,Onboarding,2,First purchase 4 days ago,5000,361,1,Isha,Sharma,isha.sharma@blue-studio-76.example.com,+919842392076,Blue Studio 76
+lead_id,priority,stage,team,company,first_name,last_name,email,phone,commercial_hold,next_action,reason,relationship,open_tickets,ticket_age,renewal_due,renewal_days,next_expiry,ltv,company_size,largest_deal,next_close,last_activity,last_demo,intent_points,passive_points,score,as_of,rule_version
+L0092,2,New customer,Onboarding,Summit Finance 51,Noah,Smith,noah.smith@summit-finance-51.example.com,,0,Check outstanding ticket first. Check setup and schedule onboarding,First purchase 20 days ago,Customer,1,,0,345,2027-10-27,120000,1200,,,2026-08-25,,50,0,50,2026-11-16,2.0
+L0049,2,New customer,Onboarding,Nova Retail 82,Priya,Smith,priya.smith@nova-retail-82.example.com,+919846836194,0,Check setup and schedule onboarding,First purchase 22 days ago,Customer,0,,0,343,2027-10-25,120000,1200,,,2026-09-15,,35,7,42,2026-11-16,2.0
+L0119,2,New customer,Onboarding,Blue Logistics 96,Omar,Silva,omar.silva@blue-logistics-96.example.com,+18355558259,0,Check setup and schedule onboarding,First purchase 9 days ago,Customer,0,,0,356,2027-11-07,120000,150,,,2026-10-31,,0,7,7,2026-11-16,2.0
+L0055,2,New customer,Onboarding,Summit Systems 99,Olivia,Iyer,olivia.iyer@summit-systems-99.example.com,,0,Check setup and schedule onboarding,First purchase 15 days ago,Customer,0,,0,350,2027-11-01,120000,150,,,2026-08-16,,0,0,0,2026-11-16,2.0
+L0056,2,New customer,Onboarding,Bright Health 79,Olivia,Rossi,olivia.rossi@bright-health-79.example.com,,0,Check setup and schedule onboarding,First purchase 6 days ago,Customer,0,,0,359,2027-11-10,60000,3000,,,2026-09-08,,50,5,55,2026-11-16,2.0
+L0038,2,New customer,Onboarding,Nova Foods 17,Noah,Singh,noah.singh@nova-foods-17.example.com,,0,Check setup and schedule onboarding,First purchase 19 days ago,Customer,0,,0,346,2027-10-28,60000,3000,,,2026-08-31,,35,5,40,2026-11-16,2.0
+L0062,2,New customer,Onboarding,Zen Logistics 31,Maya,Costa,maya.costa@zen-logistics-31.example.com,,0,Check setup and schedule onboarding,First purchase 17 days ago,Customer,0,,0,348,2027-10-30,60000,80,,,2026-10-16,,15,7,22,2026-11-16,2.0
+L0015,2,New customer,Onboarding,Zen Foods 44,Kabir,Roy,kabir.roy@zen-foods-44.example.com,,0,Check setup and schedule onboarding,First purchase 20 days ago,Customer,0,,0,345,2027-10-27,24000,12,,,2026-10-18,,50,7,57,2026-11-16,2.0
+L0030,2,New customer,Onboarding,Summit Mobility 3,Kabir,Smith,kabir.smith@summit-mobility-3.example.com,+14495553063,0,Check setup and schedule onboarding,First purchase 7 days ago,Customer,0,,0,358,2027-11-09,24000,12,,,2026-10-30,,15,10,25,2026-11-16,2.0
+L0106,2,New customer,Onboarding,Cedar Foods 50,Priya,Rossi,priya.rossi@cedar-foods-50.example.com,,0,Check setup and schedule onboarding,First purchase 19 days ago,Customer,0,,0,346,2027-10-28,24000,12,,,2026-11-04,,15,10,25,2026-11-16,2.0
+L0152,2,New customer,Onboarding,Nova Finance 58,Rohan,Silva,rohan.silva@nova-finance-58.example.com,,0,Check setup and schedule onboarding,First purchase 9 days ago,Customer,0,,0,356,2027-11-07,12000,650,,,2026-10-27,,50,0,50,2026-11-16,2.0
+L0075,2,New customer,Onboarding,Apex Health 39,Kabir,Das,kabir.das@apex-health-39.example.com,+919825446483,0,Check setup and schedule onboarding,First purchase 13 days ago,Customer,0,,0,352,2027-11-03,12000,12,,,2026-10-11,,35,5,40,2026-11-16,2.0
+L0162,2,New customer,Onboarding,Orbit Labs 21,Rohan,Walker,rohan.walker@orbit-labs-21.example.com,+919840369856,0,Check setup and schedule onboarding,First purchase 5 days ago,Customer,0,,0,360,2027-11-11,12000,80,,,2026-10-06,,35,2,37,2026-11-16,2.0
+L0001,2,New customer,Onboarding,Zen Studio 41,Emma,Roy,emma.roy@zen-studio-41.example.com,+18855556147,0,Check setup and schedule onboarding,First purchase 17 days ago,Customer,0,,0,348,2027-10-30,5000,150,,,2026-10-26,,35,10,45,2026-11-16,2.0
+L0240,2,New customer,Onboarding,Blue Studio 76,Isha,Sharma,isha.sharma@blue-studio-76.example.com,+919842392076,0,Check setup and schedule onboarding,First purchase 4 days ago,Customer,0,,0,361,2027-11-12,5000,150,,,2026-09-04,,0,10,10,2026-11-16,2.0

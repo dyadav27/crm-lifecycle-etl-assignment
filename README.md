@@ -9,10 +9,36 @@ The date is required. The supplied extracts are a fixed snapshot, so use the dat
 
 The pipeline reads five UTF-8 files in data/raw, prints counts and replaces the current snapshot in output/crm.db (SQLite, generated locally). Open that database in a SQLite client to explore the five cleaned tables, aliases, routes and rejects. The pipeline also executes [the five queries](sql/analytics.sql) and writes [the report](output/analytics.txt).
 
-Each team gets one CSV in output, ordered by priority (1 first), then lifetime spend, engagement and ID. Marketing must exclude Suppressed rows from outreach. [Rejects](output/rejects.csv) include the original row and input line number. The aliases table maps every accepted source ID to its canonical lead.
+Each team gets one CSV in output, ordered by priority (1 first) and team-specific urgency. Marketing must exclude Suppressed rows from outreach. [Rejects](output/rejects.csv) include the original row and input line number. See [profile and trade-offs](docs/profile.md), [quality totals](output/quality.json) and [retained warnings](output/warnings.csv). The aliases table maps every accepted source ID to its canonical lead.
 
 ## Reconciliation
 
 259 lead rows minus 9 invalid emails and 10 merged identities give 240 assignments across nine teams. The 33 rejects include those 9 leads, 14 unmatched children, 6 repeated activity IDs and 4 future activities. Seven customers have contracts due within 30 days ($166,000 lifetime spend). Two need Service first, leaving five in the Renewals queue.
 
 See [routing and scoring](docs/lifecycle_design.md) and [assumptions and operations](docs/decisions.md). All records are synthetic. Keep this repository private.
+
+## How to inspect a decision
+
+Python validates the five feeds and maps source IDs. [SQL](sql/customer_360.sql) aggregates each child table separately before joining to leads. This keeps one row per person and prevents duplicate spend. Python applies [ordered rules](src/rules.py), checks row counts and revenue, then produces nine queues. The queues are internal work lists, never automatic send lists.
+
+For example, open [Service](output/service.csv) and find L0175. The customer needs help now, with a renewal in 12 days. Trace the assignment in SQLite with the following queries.
+
+```sql
+SELECT * FROM customer_360 WHERE lead_id='L0175';
+SELECT * FROM tickets WHERE lead_id='L0175';
+SELECT * FROM history WHERE lead_id='L0175' ORDER BY as_of,version;
+```
+
+## Compare rule versions
+
+Copy [rules.json](rules.json) to trial.json, change version to "trial" and sql to 70. Use a separate output folder for experiments. Both commands below share the same experiment database. The second refreshes current reports while retaining both versions in history.
+
+    python -m src.pipeline --as-of 2026-11-16 --out scratch
+    python -m src.pipeline --as-of 2026-11-16 --out scratch --rules trial.json
+
+```sql
+SELECT version,stage,count(*) FROM history WHERE as_of='2026-11-16'
+GROUP BY version,stage ORDER BY version,stage;
+```
+
+Use a new version for changes to settings, routing logic or corrected inputs for an existing date. Real historical movements require daily extracts. Running the single sample against earlier dates cannot reconstruct past CRM statuses.

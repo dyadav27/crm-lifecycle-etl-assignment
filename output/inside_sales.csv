@@ -1,55 +1,55 @@
-lead_id,score,stage,team,priority,reason,ltv,renewal_days,sql_plus,first_name,last_name,email,phone,company
-L0036,165,Opportunity,Inside Sales,1,Open opportunity worth USD 8000,0,,1,Noah,Mehta,noah.mehta@north-labs-33.example.com,+919833286644,North Labs 33
-L0233,165,Opportunity,Inside Sales,1,Open opportunity worth USD 30000,0,,1,Rohan,Patel,rohan.patel@apex-logistics-14.example.com,+919865792417,Apex Logistics 14
-L0158,155,Opportunity,Inside Sales,1,Open opportunity worth USD 15000,0,,1,Omar,Walker,omar.walker@zen-studio-12.example.com,+919836692577,Zen Studio 12
-L0081,150,Opportunity,Inside Sales,1,Open opportunity worth USD 48000,0,,1,Omar,Iyer,omar.iyer@apex-studio-74.example.com,+919885986307,Apex Studio 74
-L0083,150,Opportunity,Inside Sales,1,Open opportunity worth USD 15000,0,,1,Sofia,Roy,sofia.roy@cedar-finance-55.example.com,+919828767690,Cedar Finance 55
-L0098,150,Opportunity,Inside Sales,1,Open opportunity worth USD 48000,0,,1,Zara,Nguyen,zara.nguyen@orbit-health-5.example.com,+919812694823,Orbit Health 5
-L0147,150,Opportunity,Inside Sales,1,Open opportunity worth USD 8000,0,,1,Sofia,Rossi,sofia.rossi@orbit-systems-26.example.com,+919816991067,Orbit Systems 26
-L0239,150,Opportunity,Inside Sales,1,Open opportunity worth USD 15000,0,,1,Dev,Patel,dev.patel@pioneer-systems-54.example.com,,Pioneer Systems 54
-L0016,140,Opportunity,Inside Sales,1,Open opportunity worth USD 8000,0,,1,Ethan,Müller,ethan.muller@north-studio-98.example.com,,North Studio 98
-L0033,135,Opportunity,Inside Sales,1,Open opportunity worth USD 48000,0,,1,Isha,Rossi,isha.rossi@nova-finance-45.example.com,+919834347841,Nova Finance 45
-L0122,135,Opportunity,Inside Sales,1,Open opportunity worth USD 30000,0,,1,Olivia,Silva,olivia.silva@blue-health-27.example.com,,Blue Health 27
-L0124,135,Opportunity,Inside Sales,1,Open opportunity worth USD 15000,0,,1,Chloe,Brown,chloe.brown@cedar-studio-19.example.com,+14265555140,Cedar Studio 19
-L0172,130,Opportunity,Inside Sales,1,Open opportunity worth USD 30000,0,,1,Rohan,Nguyen,rohan.nguyen@zen-health-97.example.com,,Zen Health 97
-L0142,125,Opportunity,Inside Sales,1,Open opportunity worth USD 30000,0,,1,Nina,Silva,nina.silva@blue-logistics-99.example.com,+919880327779,Blue Logistics 99
-L0222,125,Opportunity,Inside Sales,1,Open opportunity worth USD 48000,0,,1,Noah,Smith,noah.smith@apex-labs-73.example.com,,Apex Labs 73
-L0179,165,SQL,Inside Sales,2,"Score 165, CRM status Qualified",0,,1,Emma,Khan,emma.khan@nova-labs-18.example.com,+18635551257,Nova Labs 18
-L0185,165,SQL,Inside Sales,2,"Score 165, CRM status Qualified",0,,1,Liam,Rossi,liam.rossi@blue-foods-50.example.com,+14645555336,Blue Foods 50
-L0173,160,SQL,Inside Sales,2,"Score 160, CRM status Qualified",0,,1,Maya,Das,maya.das@cedar-studio-15.example.com,,Cedar Studio 15
-L0205,160,SQL,Inside Sales,2,"Score 160, CRM status Qualified",0,,1,Arjun,Smith,arjun.smith@pioneer-retail-99.example.com,,Pioneer Retail 99
-L0009,155,SQL,Inside Sales,2,"Score 155, CRM status Qualified",0,,1,Nina,Mehta,nina.mehta@nova-works-10.example.com,,Nova Works 10
-L0088,155,SQL,Inside Sales,2,"Score 155, CRM status Qualified",0,,1,Arjun,Patel,arjun.patel@cedar-health-60.example.com,,Cedar Health 60
-L0113,155,SQL,Inside Sales,2,"Score 155, CRM status Qualified",0,,1,Hana,Lee,hana.lee@apex-mobility-4.example.com,,Apex Mobility 4
-L0136,155,SQL,Inside Sales,2,"Score 155, CRM status Qualified",0,,1,Kabir,Lee,kabir.lee@zen-works-99.example.com,+919855588495,Zen Works 99
-L0108,150,SQL,Inside Sales,2,"Score 150, CRM status Qualified",0,,1,Isha,Müller,isha.muller@blue-logistics-58.example.com,+19795553762,Blue Logistics 58
-L0141,145,SQL,Inside Sales,2,"Score 145, CRM status Qualified",0,,1,Emma,Fox,emma.fox@zen-foods-10.example.com,,Zen Foods 10
-L0154,145,SQL,Inside Sales,2,"Score 145, CRM status Qualified",0,,1,Rohan,Das,rohan.das@zen-mobility-65.example.com,,Zen Mobility 65
-L0214,145,SQL,Inside Sales,2,"Score 145, CRM status Qualified",0,,1,Emma,Rossi,emma.rossi@blue-works-76.example.com,,Blue Works 76
-L0012,135,SQL,Inside Sales,2,"Score 135, CRM status Qualified",0,,1,Maya,Singh,maya.singh@summit-health-84.example.com,+919814164775,Summit Health 84
-L0190,135,SQL,Inside Sales,2,"Score 135, CRM status Qualified",0,,1,Nina,Khan,nina.khan@summit-labs-82.example.com,+16615557750,Summit Labs 82
-L0191,135,SQL,Inside Sales,2,"Score 135, CRM status Qualified",0,,1,Zara,Das,zara.das@summit-systems-7.example.com,,Summit Systems 7
-L0213,135,SQL,Inside Sales,2,"Score 135, CRM status Qualified",0,,1,Rohan,Fox,rohan.fox@apex-systems-42.example.com,+18045551739,Apex Systems 42
-L0145,125,SQL,Inside Sales,2,"Score 125, CRM status Qualified",0,,1,Noah,Das,noah.das@blue-retail-12.example.com,,Blue Retail 12
-L0207,125,SQL,Inside Sales,2,"Score 125, CRM status Qualified",0,,1,Zara,Khan,zara.khan@bright-retail-40.example.com,,Bright Retail 40
-L0227,125,SQL,Inside Sales,2,"Score 125, CRM status Qualified",0,,1,Dev,Khan,dev.khan@summit-logistics-83.example.com,,Summit Logistics 83
-L0105,97,SQL,Inside Sales,2,"Score 97, CRM status Working",0,,1,Nina,Khan,nina.khan@bright-mobility-2.example.com,,Bright Mobility 2
-L0209,91,SQL,Inside Sales,2,"Score 91, CRM status Working",0,,1,Ethan,Iyer,ethan.iyer@bright-studio-1.example.com,,Bright Studio 1
-L0023,88,SQL,Inside Sales,2,"Score 88, CRM status New",0,,1,Maya,Khan,maya.khan@pioneer-mobility-43.example.com,,Pioneer Mobility 43
-L0050,88,SQL,Inside Sales,2,"Score 88, CRM status Working",0,,1,Ethan,Müller,ethan.muller@zen-labs-41.example.com,,Zen Labs 41
-L0082,86,SQL,Inside Sales,2,"Score 86, CRM status Working",0,,1,Zara,Kapoor,zara.kapoor@orbit-logistics-2.example.com,,Orbit Logistics 2
-L0192,85,SQL,Inside Sales,2,"Score 85, CRM status New",0,,1,Zara,Garcia,zara.garcia@apex-retail-13.example.com,+14045557152,Apex Retail 13
-L0003,84,SQL,Inside Sales,2,"Score 84, CRM status New",0,,1,Kabir,Silva,kabir.silva@cedar-studio-2.example.com,+919820099059,Cedar Studio 2
-L0051,84,SQL,Inside Sales,2,"Score 84, CRM status Working",0,,1,Zara,Brown,zara.brown@zen-finance-7.example.com,,Zen Finance 7
-L0060,82,SQL,Inside Sales,2,"Score 82, CRM status Working",0,,1,Noah,Nguyen,noah.nguyen@apex-studio-57.example.com,+919837568520,Apex Studio 57
-L0026,79,SQL,Inside Sales,2,"Score 79, CRM status New",0,,1,Dev,Iyer,dev.iyer@nova-logistics-85.example.com,,Nova Logistics 85
-L0220,79,SQL,Inside Sales,2,"Score 79, CRM status New",0,,1,Emma,Müller,emma.muller@cedar-health-21.example.com,,Cedar Health 21
-L0069,78,SQL,Inside Sales,2,"Score 78, CRM status Working",0,,1,Olivia,Müller,olivia.muller@cedar-labs-89.example.com,+919877215278,Cedar Labs 89
-L0096,73,SQL,Inside Sales,2,"Score 73, CRM status New",0,,1,Rohan,Roy,rohan.roy@north-finance-39.example.com,,North Finance 39
-L0117,70,SQL,Inside Sales,2,"Score 70, CRM status Working",0,,1,Olivia,Costa,olivia.costa@zen-works-66.example.com,+919887652255,Zen Works 66
-L0035,69,SQL,Inside Sales,2,"Score 69, CRM status Working",0,,1,Liam,Müller,liam.muller@zen-foods-74.example.com,+919895918360,Zen Foods 74
-L0044,69,SQL,Inside Sales,2,"Score 69, CRM status Working",0,,1,Maya,Müller,maya.muller@nova-health-48.example.com,,Nova Health 48
-L0074,65,SQL,Inside Sales,2,"Score 65, CRM status Working",0,,1,Hana,Smith,hana.smith@north-retail-85.example.com,,North Retail 85
-L0076,64,SQL,Inside Sales,2,"Score 64, CRM status New",0,,1,Rohan,Fox,rohan.fox@cedar-mobility-15.example.com,,Cedar Mobility 15
-L0126,62,SQL,Inside Sales,2,"Score 62, CRM status Working",0,,1,Hana,Smith,hana.smith@nova-labs-69.example.com,+919845330756,Nova Labs 69
-L0112,60,SQL,Inside Sales,2,"Score 60, CRM status Working",0,,1,Omar,Costa,omar.costa@north-health-98.example.com,,North Health 98
+lead_id,priority,stage,team,company,first_name,last_name,email,phone,commercial_hold,next_action,reason,relationship,open_tickets,ticket_age,renewal_due,renewal_days,next_expiry,ltv,company_size,largest_deal,next_close,last_activity,last_demo,intent_points,passive_points,score,as_of,rule_version
+L0016,1,Opportunity,Inside Sales,North Studio 98,Ethan,Müller,ethan.muller@north-studio-98.example.com,,0,Confirm deal next step and closing date,Open opportunity worth USD 8000. Employees 40,Prospect,0,,0,,,0,40,8000,2026-12-02,2026-11-15,2026-10-23,130,10,140,2026-11-16,2.0
+L0122,1,Opportunity,Inside Sales,Blue Health 27,Olivia,Silva,olivia.silva@blue-health-27.example.com,,0,Confirm deal next step and closing date,Open opportunity worth USD 30000. Employees 80,Prospect,0,,0,,,0,80,30000,2026-12-03,2026-11-10,2026-11-10,130,5,135,2026-11-16,2.0
+L0158,1,Opportunity,Inside Sales,Zen Studio 12,Omar,Walker,omar.walker@zen-studio-12.example.com,+919836692577,0,Confirm deal next step and closing date,Open opportunity worth USD 15000. Employees unknown,Prospect,0,,0,,,0,,15000,2026-12-20,2026-11-14,2026-11-14,145,10,155,2026-11-16,2.0
+L0222,1,Opportunity,Inside Sales,Apex Labs 73,Noah,Smith,noah.smith@apex-labs-73.example.com,,0,Confirm deal next step and closing date,Open opportunity worth USD 48000. Employees 25,Prospect,0,,0,,,0,25,48000,2026-12-24,2026-10-29,2026-10-29,115,10,125,2026-11-16,2.0
+L0124,1,Opportunity,Inside Sales,Cedar Studio 19,Chloe,Brown,chloe.brown@cedar-studio-19.example.com,,0,Confirm deal next step and closing date,Open opportunity worth USD 15000. Employees 40,Prospect,0,,0,,,0,40,15000,2027-01-10,2026-11-09,2026-10-28,130,5,135,2026-11-16,2.0
+L0036,1,Opportunity,Inside Sales,North Labs 33,Noah,Mehta,noah.mehta@north-labs-33.example.com,+919833286644,0,Confirm deal next step and closing date,Open opportunity worth USD 8000. Employees 80,Prospect,0,,0,,,0,80,8000,2027-01-17,2026-10-29,2026-10-03,145,20,165,2026-11-16,2.0
+L0083,1,Opportunity,Inside Sales,Cedar Finance 55,Sofia,Roy,sofia.roy@cedar-finance-55.example.com,+919828767690,0,Confirm deal next step and closing date,Open opportunity worth USD 15000. Employees 250,Prospect,0,,0,,,0,250,15000,2027-02-02,2026-11-12,2026-10-04,145,5,150,2026-11-16,2.0
+L0239,1,Opportunity,Inside Sales,Pioneer Systems 54,Dev,Patel,dev.patel@pioneer-systems-54.example.com,,0,Confirm deal next step and closing date,Open opportunity worth USD 15000. Employees unknown,Prospect,0,,0,,,0,,15000,2027-02-05,2026-11-10,2026-10-05,130,20,150,2026-11-16,2.0
+L0142,1,Opportunity,Inside Sales,Blue Logistics 99,Nina,Silva,nina.silva@blue-logistics-99.example.com,+919880327779,0,Confirm deal next step and closing date,Open opportunity worth USD 30000. Employees 400,Prospect,0,,0,,,0,400,30000,2027-02-09,2026-11-07,2026-10-28,115,10,125,2026-11-16,2.0
+L0233,1,Opportunity,Inside Sales,Apex Logistics 14,Rohan,Patel,rohan.patel@apex-logistics-14.example.com,+919865792417,0,Confirm deal next step and closing date,Open opportunity worth USD 30000. Employees 400,Prospect,0,,0,,,0,400,30000,2027-02-16,2026-11-14,2026-11-01,145,20,165,2026-11-16,2.0
+L0033,1,Opportunity,Inside Sales,Nova Finance 45,Isha,Rossi,isha.rossi@nova-finance-45.example.com,+919834347841,0,Confirm deal next step and closing date,Open opportunity worth USD 48000. Employees 12,Prospect,0,,0,,,0,12,48000,2027-02-16,2026-11-12,2026-10-20,115,20,135,2026-11-16,2.0
+L0081,1,Opportunity,Inside Sales,Apex Studio 74,Omar,Iyer,omar.iyer@apex-studio-74.example.com,+919885986307,0,Confirm deal next step and closing date,Open opportunity worth USD 48000. Employees unknown,Prospect,0,,0,,,0,,48000,2027-02-22,2026-11-15,2026-11-15,130,20,150,2026-11-16,2.0
+L0147,1,Opportunity,Inside Sales,Orbit Systems 26,Sofia,Rossi,sofia.rossi@orbit-systems-26.example.com,+919816991067,0,Confirm deal next step and closing date,Open opportunity worth USD 8000. Employees 250,Prospect,0,,0,,,0,250,8000,2027-02-26,2026-11-15,2026-10-21,145,5,150,2026-11-16,2.0
+L0098,1,Opportunity,Inside Sales,Orbit Health 5,Zara,Nguyen,zara.nguyen@orbit-health-5.example.com,+919812694823,0,Confirm deal next step and closing date,Open opportunity worth USD 48000. Employees 150,Prospect,0,,0,,,0,150,48000,2027-02-28,2026-11-14,2026-10-25,145,5,150,2026-11-16,2.0
+L0172,1,Opportunity,Inside Sales,Zen Health 97,Rohan,Nguyen,rohan.nguyen@zen-health-97.example.com,,0,Confirm deal next step and closing date,Open opportunity worth USD 30000. Employees 150,Prospect,0,,0,,,0,150,30000,2027-03-10,2026-11-06,2026-11-04,115,15,130,2026-11-16,2.0
+L0050,2,SQL,Inside Sales,Zen Labs 41,Ethan,Müller,ethan.muller@zen-labs-41.example.com,,0,Review intent and arrange discovery,"Score 80, CRM status Working. Employees 250",Prospect,0,,0,,,0,250,,,2026-11-16,,60,20,80,2026-11-16,2.0
+L0179,2,SQL,Inside Sales,Nova Labs 18,Emma,Khan,emma.khan@nova-labs-18.example.com,,0,Review intent and arrange discovery,"Score 165, CRM status Qualified. Employees 12",Prospect,0,,0,,,0,12,,,2026-11-15,2026-10-17,145,20,165,2026-11-16,2.0
+L0185,2,SQL,Inside Sales,Blue Foods 50,Liam,Rossi,liam.rossi@blue-foods-50.example.com,+14645555336,0,Review intent and arrange discovery,"Score 165, CRM status Qualified. Employees 250",Prospect,0,,0,,,0,250,,,2026-11-15,2026-11-09,145,20,165,2026-11-16,2.0
+L0173,2,SQL,Inside Sales,Cedar Studio 15,Maya,Das,maya.das@cedar-studio-15.example.com,,0,Review intent and arrange discovery,"Score 160, CRM status Qualified. Employees 12",Prospect,0,,0,,,0,12,,,2026-11-15,2026-10-06,145,15,160,2026-11-16,2.0
+L0136,2,SQL,Inside Sales,Zen Works 99,Kabir,Lee,kabir.lee@zen-works-99.example.com,+919855588495,0,Review intent and arrange discovery,"Score 155, CRM status Qualified. Employees 80",Prospect,0,,0,,,0,80,,,2026-11-15,2026-10-26,145,10,155,2026-11-16,2.0
+L0190,2,SQL,Inside Sales,Summit Labs 82,Nina,Khan,nina.khan@summit-labs-82.example.com,,0,Review intent and arrange discovery,"Score 135, CRM status Qualified. Employees 150",Prospect,0,,0,,,0,150,,,2026-11-15,2026-10-06,130,5,135,2026-11-16,2.0
+L0145,2,SQL,Inside Sales,Blue Retail 12,Noah,Das,noah.das@blue-retail-12.example.com,,0,Review intent and arrange discovery,"Score 125, CRM status Qualified. Employees 40",Prospect,0,,0,,,0,40,,,2026-11-15,2026-11-12,115,10,125,2026-11-16,2.0
+L0060,2,SQL,Inside Sales,Apex Studio 57,Noah,Nguyen,noah.nguyen@apex-studio-57.example.com,+919837568520,0,Review intent and arrange discovery,"Score 80, CRM status Working. Employees 25",Prospect,0,,0,,,0,25,,,2026-11-15,,60,20,80,2026-11-16,2.0
+L0096,2,SQL,Inside Sales,North Finance 39,Rohan,Roy,rohan.roy@north-finance-39.example.com,,0,Review intent and arrange discovery,"Score 60, CRM status New. Employees 250",Prospect,0,,0,,,0,250,,,2026-11-15,,40,20,60,2026-11-16,2.0
+L0009,2,SQL,Inside Sales,Nova Works 10,Nina,Mehta,nina.mehta@nova-works-10.example.com,,0,Review intent and arrange discovery,"Score 155, CRM status Qualified. Employees 150",Prospect,0,,0,,,0,150,,,2026-11-14,2026-11-02,145,10,155,2026-11-16,2.0
+L0191,2,SQL,Inside Sales,Summit Systems 7,Zara,Das,zara.das@summit-systems-7.example.com,,0,Review intent and arrange discovery,"Score 135, CRM status Qualified. Employees 80",Prospect,0,,0,,,0,80,,,2026-11-14,2026-10-30,115,20,135,2026-11-16,2.0
+L0213,2,SQL,Inside Sales,Apex Systems 42,Rohan,Fox,rohan.fox@apex-systems-42.example.com,,0,Review intent and arrange discovery,"Score 135, CRM status Qualified. Employees 12",Prospect,0,,0,,,0,12,,,2026-11-14,2026-10-24,115,20,135,2026-11-16,2.0
+L0207,2,SQL,Inside Sales,Bright Retail 40,Zara,Khan,zara.khan@bright-retail-40.example.com,,0,Review intent and arrange discovery,"Score 125, CRM status Qualified. Employees 40",Prospect,0,,0,,,0,40,,,2026-11-13,2026-11-09,115,10,125,2026-11-16,2.0
+L0192,2,SQL,Inside Sales,Apex Retail 13,Zara,Garcia,zara.garcia@apex-retail-13.example.com,,0,Review intent and arrange discovery,"Score 80, CRM status New. Employees 80",Prospect,0,,0,,,0,80,,,2026-11-13,,60,20,80,2026-11-16,2.0
+L0026,2,SQL,Inside Sales,Nova Logistics 85,Dev,Iyer,dev.iyer@nova-logistics-85.example.com,,0,Review intent and arrange discovery,"Score 79, CRM status New. Employees 400",Prospect,0,,0,,,0,400,,,2026-11-13,,60,19,79,2026-11-16,2.0
+L0214,2,SQL,Inside Sales,Blue Works 76,Emma,Rossi,emma.rossi@blue-works-76.example.com,,0,Review intent and arrange discovery,"Score 145, CRM status Qualified. Employees 12",Prospect,0,,0,,,0,12,,,2026-11-11,2026-11-05,130,15,145,2026-11-16,2.0
+L0051,2,SQL,Inside Sales,Zen Finance 7,Zara,Brown,zara.brown@zen-finance-7.example.com,,0,Review intent and arrange discovery,"Score 80, CRM status Working. Employees 12",Prospect,0,,0,,,0,12,,,2026-11-11,,60,20,80,2026-11-16,2.0
+L0035,2,SQL,Inside Sales,Zen Foods 74,Liam,Müller,liam.muller@zen-foods-74.example.com,+919895918360,0,Review intent and arrange discovery,"Score 60, CRM status Working. Employees 400",Prospect,0,,0,,,0,400,,,2026-11-11,,40,20,60,2026-11-16,2.0
+L0154,2,SQL,Inside Sales,Zen Mobility 65,Rohan,Das,rohan.das@zen-mobility-65.example.com,,0,Review intent and arrange discovery,"Score 145, CRM status Qualified. Employees 25",Prospect,0,,0,,,0,25,,,2026-11-10,2026-11-10,130,15,145,2026-11-16,2.0
+L0220,2,SQL,Inside Sales,Cedar Health 21,Emma,Müller,emma.muller@cedar-health-21.example.com,,0,Review intent and arrange discovery,"Score 79, CRM status New. Employees 150",Prospect,0,,0,,,0,150,,,2026-11-10,,60,19,79,2026-11-16,2.0
+L0069,2,SQL,Inside Sales,Cedar Labs 89,Olivia,Müller,olivia.muller@cedar-labs-89.example.com,+919877215278,0,Review intent and arrange discovery,"Score 78, CRM status Working. Employees 25",Prospect,0,,0,,,0,25,,,2026-11-10,,60,18,78,2026-11-16,2.0
+L0044,2,SQL,Inside Sales,Nova Health 48,Maya,Müller,maya.muller@nova-health-48.example.com,,0,Review intent and arrange discovery,"Score 60, CRM status Working. Employees 400",Prospect,0,,0,,,0,400,,,2026-11-10,,40,20,60,2026-11-16,2.0
+L0126,2,SQL,Inside Sales,Nova Labs 69,Hana,Smith,hana.smith@nova-labs-69.example.com,+919845330756,0,Review intent and arrange discovery,"Score 60, CRM status Working. Employees 80",Prospect,0,,0,,,0,80,,,2026-11-10,,40,20,60,2026-11-16,2.0
+L0012,2,SQL,Inside Sales,Summit Health 84,Maya,Singh,maya.singh@summit-health-84.example.com,+919814164775,0,Review intent and arrange discovery,"Score 135, CRM status Qualified. Employees 12",Prospect,0,,0,,,0,12,,,2026-11-09,2026-10-02,115,20,135,2026-11-16,2.0
+L0003,2,SQL,Inside Sales,Cedar Studio 2,Kabir,Silva,kabir.silva@cedar-studio-2.example.com,+919820099059,0,Review intent and arrange discovery,"Score 80, CRM status New. Employees 25",Prospect,0,,0,,,0,25,,,2026-11-09,,60,20,80,2026-11-16,2.0
+L0105,2,SQL,Inside Sales,Bright Mobility 2,Nina,Khan,nina.khan@bright-mobility-2.example.com,,0,Review intent and arrange discovery,"Score 80, CRM status Working. Employees 80",Prospect,0,,0,,,0,80,,,2026-11-09,,60,20,80,2026-11-16,2.0
+L0112,2,SQL,Inside Sales,North Health 98,Omar,Costa,omar.costa@north-health-98.example.com,,0,Review intent and arrange discovery,"Score 60, CRM status Working. Employees 12",Prospect,0,,0,,,0,12,,,2026-11-09,,40,20,60,2026-11-16,2.0
+L0209,2,SQL,Inside Sales,Bright Studio 1,Ethan,Iyer,ethan.iyer@bright-studio-1.example.com,,0,Review intent and arrange discovery,"Score 80, CRM status Working. Employees 25",Prospect,0,,0,,,0,25,,,2026-11-08,,60,20,80,2026-11-16,2.0
+L0074,2,SQL,Inside Sales,North Retail 85,Hana,Smith,hana.smith@north-retail-85.example.com,,0,Review intent and arrange discovery,"Score 60, CRM status Working. Employees 250",Prospect,0,,0,,,0,250,,,2026-11-08,,40,20,60,2026-11-16,2.0
+L0141,2,SQL,Inside Sales,Zen Foods 10,Emma,Fox,emma.fox@zen-foods-10.example.com,,0,Review intent and arrange discovery,"Score 145, CRM status Qualified. Employees 25",Prospect,0,,0,,,0,25,,,2026-11-07,2026-10-09,130,15,145,2026-11-16,2.0
+L0117,2,SQL,Inside Sales,Zen Works 66,Olivia,Costa,olivia.costa@zen-works-66.example.com,+919887652255,0,Review intent and arrange discovery,"Score 60, CRM status Working. Employees 40",Prospect,0,,0,,,0,40,,,2026-11-07,,40,20,60,2026-11-16,2.0
+L0205,2,SQL,Inside Sales,Pioneer Retail 99,Arjun,Smith,arjun.smith@pioneer-retail-99.example.com,,0,Review intent and arrange discovery,"Score 160, CRM status Qualified. Employees 40",Prospect,0,,0,,,0,40,,,2026-11-06,2026-11-06,145,15,160,2026-11-16,2.0
+L0082,2,SQL,Inside Sales,Orbit Logistics 2,Zara,Kapoor,zara.kapoor@orbit-logistics-2.example.com,,0,Review intent and arrange discovery,"Score 80, CRM status Working. Employees 250",Prospect,0,,0,,,0,250,,,2026-11-06,,60,20,80,2026-11-16,2.0
+L0076,2,SQL,Inside Sales,Cedar Mobility 15,Rohan,Fox,rohan.fox@cedar-mobility-15.example.com,,0,Review intent and arrange discovery,"Score 60, CRM status New. Employees 250",Prospect,0,,0,,,0,250,,,2026-11-06,,40,20,60,2026-11-16,2.0
+L0227,2,SQL,Inside Sales,Summit Logistics 83,Dev,Khan,dev.khan@summit-logistics-83.example.com,,0,Review intent and arrange discovery,"Score 125, CRM status Qualified. Employees 150",Prospect,0,,0,,,0,150,,,2026-11-05,2026-11-05,115,10,125,2026-11-16,2.0
+L0088,2,SQL,Inside Sales,Cedar Health 60,Arjun,Patel,arjun.patel@cedar-health-60.example.com,,0,Review intent and arrange discovery,"Score 155, CRM status Qualified. Employees unknown",Prospect,0,,0,,,0,,,,2026-11-03,2026-10-17,145,10,155,2026-11-16,2.0
+L0108,2,SQL,Inside Sales,Blue Logistics 58,Isha,Müller,isha.muller@blue-logistics-58.example.com,,0,Review intent and arrange discovery,"Score 150, CRM status Qualified. Employees 150",Prospect,0,,0,,,0,150,,,2026-11-01,2026-10-19,130,20,150,2026-11-16,2.0
+L0023,2,SQL,Inside Sales,Pioneer Mobility 43,Maya,Khan,maya.khan@pioneer-mobility-43.example.com,,0,Review intent and arrange discovery,"Score 80, CRM status New. Employees unknown",Prospect,0,,0,,,0,,,,2026-11-01,,60,20,80,2026-11-16,2.0
+L0113,2,SQL,Inside Sales,Apex Mobility 4,Hana,Lee,hana.lee@apex-mobility-4.example.com,,0,Review intent and arrange discovery,"Score 155, CRM status Qualified. Employees 40",Prospect,0,,0,,,0,40,,,2026-10-31,2026-10-04,145,10,155,2026-11-16,2.0

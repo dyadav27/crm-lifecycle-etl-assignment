@@ -2,50 +2,46 @@ import argparse
 import csv
 import json
 import sqlite3
-from collections import defaultdict
+from collections import Counter
+from hashlib import sha256
 from contextlib import closing
 from datetime import date
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from .rules import SQL_THRESHOLD, TEAMS, WEIGHTS, clean, route
+from .rules import RULES, TEAMS, classify, clean
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def classify(lead, children, today):
-    def days(value):
-        return (today - date.fromisoformat(value)).days
-
-    activities = children["activities"]
-    score = sum(WEIGHTS[a["activity_type"]] for a in activities if days(a["activity_date"]) < 90)
-    idle = min([days(lead["created_date"])] + [days(a["activity_date"]) for a in activities])
-    orders = children["orders"]
-    remaining = [-days(o["contract_end_date"]) for o in orders if days(o["contract_end_date"]) <= 0]
-    renewal = min(remaining, default=None)
-    age = max(days(o["order_date"]) for o in orders) if remaining else None
-    urgent = any(t["status"] == "Escalated" or
-                 (t["severity"] == "High" and t["status"] != "Closed") for t in children["tickets"])
-    opps = children["opportunities"]
-    deal = max((o["amount"] for o in opps if not o["stage"].startswith("Closed")), default=-1)
-    lost = any(o["stage"] == "Closed Lost" for o in opps)
-    stage, team, priority, reason = route(lead["lead_status"], lead["company_size"], score,
-                                        idle, urgent, renewal, age, bool(orders), deal, lost)
-    return dict(lead_id=lead["lead_id"], score=score, stage=stage, team=team, priority=priority,
-                reason=reason, ltv=sum(o["amount"] for o in orders), renewal_days=renewal,
-                sql_plus=int(bool(orders) or (lead["lead_status"] != "Disqualified" and
-                             (deal >= 0 or score >= SQL_THRESHOLD or lead["lead_status"] == "Qualified"))))
+SCHEMA = {
+    "leads": "lead_id first_name last_name email phone company company_size industry country source lead_status created_date owner",
+    "activities": "activity_id lead_id activity_type activity_date",
+    "opportunities": "opp_id lead_id stage amount close_date",
+    "orders": "order_id lead_id order_date amount contract_end_date",
+    "tickets": "ticket_id lead_id opened_date status severity",
+}
 
 
-def extract(folder, today):
+def extract(folder, today, rules):
+    counts = {}
     tables, columns, aliases, rejects = {}, {}, {}, []
-    for name in ["leads", "activities", "opportunities", "orders", "tickets"]:
+    for name, schema in SCHEMA.items():
         rows, seen = [], set()
         before = len(rejects)
         with (folder / f"{name}.csv").open(encoding="utf-8-sig", newline="") as file:
             reader = csv.DictReader(file)
-            columns[name] = reader.fieldnames
-            key = reader.fieldnames[0]
+            if reader.fieldnames != schema.split():
+                raise ValueError(f"Unexpected header in {name}")
+            columns[name] = schema.split()
+            if name == "leads":
+                columns[name].append("phone_raw")
+            if name == "activities":
+                columns[name].append("points")
+            key = columns[name][0]
+            total = 0
             for raw in reader:
+                total += 1
                 try:
                     row = clean(name, raw, today)
                     if row[key] in seen:
@@ -54,6 +50,10 @@ def extract(folder, today):
                         if row["lead_id"] not in aliases:
                             raise ValueError("unknown or rejected lead")
                         row["lead_id"] = aliases[row["lead_id"]]
+                    if name == "activities":
+                        age = (today - date.fromisoformat(row["activity_date"])).days
+                        weight = rules["weights"][row["activity_type"]]
+                        row["points"] = weight if age < rules["window_days"] else 0
                     seen.add(row[key])
                     rows.append(row)
                 except ValueError as error:
@@ -65,84 +65,176 @@ def extract(folder, today):
             for row in sorted(rows, key=lambda r: (r["created_date"], r["lead_id"])):
                 person = people.setdefault(row["email"], row)
                 aliases[row["lead_id"]] = person["lead_id"]
-                for field in ["phone", "company_size", "country", "owner"]:
+                if row["lead_status"] == "Disqualified":
+                    person["lead_status"] = "Disqualified"
+                if not person["phone"] and row["phone"]:
+                    person["phone"], person["phone_raw"] = row["phone"], row["phone_raw"]
+                for field in [ "company_size", "country", "owner"]:
                     if not person[field]:
                         person[field] = row[field]
             rows = list(people.values())
         rejected = len(rejects) - before
         print(f"{name}: raw={valid+rejected} valid={valid} merged={valid-len(rows)} rejected={rejected}")
+        counts[name] = dict(raw=total, loaded=len(rows), merged=valid-len(rows), rejected=rejected)
         tables[name] = rows
     tables["aliases"] = [dict(source_id=k, lead_id=v) for k, v in aliases.items()]
     columns["aliases"] = ["source_id", "lead_id"]
     tables["rejects"] = rejects
     columns["rejects"] = ["dataset", "line", "reason", "original"]
-    return tables, columns
+    return tables, columns, counts
 
 
 def export(path, fields, rows):
     with path.open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=fields)
+        writer = csv.DictWriter(file, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
 
-def run(today, folder=ROOT / "data/raw", out=ROOT / "output"):
+def quality_issues(db):
+    for table, field in [("activities", "activity_date"), ("orders", "order_date"),
+                         ("tickets", "opened_date"), ("opportunities", "close_date")]:
+        key = SCHEMA[table].split()[0]
+        for row in db.execute(f"SELECT lead_id,{key},{field} FROM {table} JOIN leads USING(lead_id) "
+                              f"WHERE {field}<created_date ORDER BY {key}"):
+            yield dict(lead_id=row[0], record=row[1], issue=field + " before CRM creation", value=row[2])
+    for row in db.execute("SELECT * FROM leads ORDER BY lead_id"):
+        for field in ("phone", "country", "company_size"):
+            if row[field] is None:
+                value = row["phone_raw"] if field == "phone" else ""
+                issue = "unverified phone" if value else "missing or invalid " + field
+                yield dict(lead_id=row["lead_id"], record=row["lead_id"], issue=issue, value=value)
+
+
+def snapshot(db, today, rules, folder):
+    payload = json.dumps(rules, sort_keys=True)
+    digest = sha256()
+    for name in SCHEMA:
+        digest.update((folder / f"{name}.csv").read_bytes())
+    key = (today.isoformat(), rules["version"])
+    db.execute("""CREATE TABLE IF NOT EXISTS runs(
+        as_of TEXT, version TEXT, settings TEXT, input_hash TEXT, PRIMARY KEY(as_of,version))""")
+    db.execute("""CREATE TABLE IF NOT EXISTS history(
+        as_of TEXT, version TEXT, lead_id TEXT, stage TEXT, team TEXT, priority INTEGER,
+        score INTEGER, reason TEXT, PRIMARY KEY(as_of,version,lead_id))""")
+    old = db.execute("SELECT settings,input_hash FROM runs WHERE as_of=? AND version=?", key).fetchone()
+    if old and tuple(old) != (payload, digest.hexdigest()):
+        raise ValueError("Snapshot already exists with different inputs or settings. Use a new version.")
+    db.execute("INSERT OR IGNORE INTO runs VALUES (?,?,?,?)", (*key, payload, digest.hexdigest()))
+    if old:
+        stored = list(db.execute("SELECT * FROM history WHERE as_of=? AND version=? ORDER BY lead_id", key))
+        current = list(db.execute("""SELECT as_of,rule_version,lead_id,stage,team,priority,score,reason
+                                     FROM routes ORDER BY lead_id"""))
+        if [tuple(r) for r in stored] != [tuple(r) for r in current]:
+            raise ValueError("Routing changed. Use a new rule version.")
+    db.execute("""INSERT OR IGNORE INTO history
+                  SELECT as_of,rule_version,lead_id,stage,team,priority,score,reason FROM routes""")
+
+
+def run(today, folder=ROOT / "data/raw", out=ROOT / "output", rules=RULES):
     out.mkdir(exist_ok=True, parents=True)
-    tables, columns = extract(folder, today)
-    children = defaultdict(lambda: defaultdict(list))
-    for name in ["activities", "opportunities", "orders", "tickets"]:
-        for row in tables[name]:
-            children[row["lead_id"]][name].append(row)
-    leads = tables["leads"]
-    if not leads:
+    tables, columns, counts = extract(folder, today, rules)
+    if not tables["leads"]:
         raise ValueError("No usable leads")
-    routes = [classify(l, children[l["lead_id"]], today) for l in leads]
-    tables["routes"] = routes
-    columns["routes"] = list(routes[0])
-    print(f"routed={len(routes)} as_of={today}")
-    with closing(sqlite3.connect(out / "crm.db")) as db, db:
-        db.execute("PRAGMA foreign_keys=ON")
-        db.execute("BEGIN")
-        for name in reversed(tables):
-            db.execute(f"DROP TABLE IF EXISTS {name}")
-        for name, rows in tables.items():
-            fields = columns[name]
-            definitions = []
-            for field in fields:
-                if not field.isidentifier():
-                    raise ValueError(field)
-                kind = "INTEGER" if field in ("amount", "company_size", "score", "priority",
-                                              "ltv", "renewal_days", "sql_plus", "line") else "TEXT"
-                if field == fields[0] and name != "rejects":
-                    kind += " PRIMARY KEY"
-                if field == "lead_id" and name != "leads":
-                    kind += " REFERENCES leads(lead_id)"
-                definitions.append(f"{field} {kind}")
-            db.execute(f"CREATE TABLE {name} ({','.join(definitions)})")
-            marks = ",".join("?" for _ in fields)
-            db.executemany(f"INSERT INTO {name} VALUES ({marks})",
-                           [[r[f] for f in fields] for r in rows])
-            print(f"loaded {name}={len(rows)}")
-        db.row_factory = sqlite3.Row
-        for team in TEAMS:
-            result = db.execute("""SELECT r.*, first_name,last_name,email,phone,company
-                                   FROM routes r JOIN leads USING(lead_id)
-                                   WHERE team=? ORDER BY priority,ltv DESC,score DESC,lead_id""", (team,))
-            export(out / (team.lower().replace(" ", "_") + ".csv"),
-                   [c[0] for c in result.description], map(dict, result))
-        export(out / "rejects.csv", columns["rejects"], tables["rejects"])
-        sql = (ROOT / "sql/analytics.sql").read_text().split("-- Results")[0]
-        with (out / "analytics.txt").open("w", encoding="utf-8") as report:
-            for query in sql.strip().rstrip(";").split(";"):
-                result = db.execute(query)
-                print(" | ".join(c[0] for c in result.description), file=report)
-                for row in result:
-                    print(" | ".join(map(str, row)), file=report)
-                print(file=report)
+    with TemporaryDirectory(dir=out) as temp:
+        staging = Path(temp)
+        with closing(sqlite3.connect(out / "crm.db")) as db, db:
+            build(db, tables, columns, counts, today, rules, folder, staging)
+        for file in staging.iterdir():
+            file.replace(out / file.name)
+
+
+def build(db, tables, columns, counts, today, rules, folder, out):
+    db.execute("PRAGMA foreign_keys=ON")
+    db.execute("BEGIN")
+    for name in ["routes", "customer_360", *reversed(tables)]:
+        db.execute(f"DROP TABLE IF EXISTS {name}")
+    for name, rows in tables.items():
+        fields = columns[name]
+        definitions = []
+        for field in fields:
+            if not field.isidentifier():
+                raise ValueError(field)
+            kind = "INTEGER" if field in ("amount", "company_size", "points", "line") else "TEXT"
+            if field == fields[0] and name != "rejects":
+                kind += " PRIMARY KEY"
+            if field == "lead_id" and name != "leads":
+                kind += " REFERENCES leads(lead_id)"
+            definitions.append(f"{field} {kind}")
+        db.execute(f"CREATE TABLE {name} ({','.join(definitions)})")
+        marks = ",".join("?" for _ in fields)
+        db.executemany(f"INSERT INTO {name} VALUES ({marks})",
+                       [[r[f] for f in fields] for r in rows])
+        print(f"loaded {name}={len(rows)}")
+    db.row_factory = sqlite3.Row
+    params = dict(rules, today=today.isoformat())
+    db.execute((ROOT / "sql/customer_360.sql").read_text(), params)
+    db.execute("CREATE UNIQUE INDEX person ON customer_360(lead_id)")
+    people = db.execute("SELECT * FROM customer_360 ORDER BY lead_id").fetchall()
+    decisions = [classify(person, rules) for person in people]
+    db.execute("""CREATE TEMP TABLE decisions(lead_id TEXT PRIMARY KEY, stage TEXT, team TEXT,
+               priority INTEGER, reason TEXT, next_action TEXT, sql_plus INTEGER)""")
+    db.executemany("""INSERT INTO decisions VALUES
+        (:lead_id,:stage,:team,:priority,:reason,:next_action,:sql_plus)""", decisions)
+    db.execute("""CREATE TABLE routes AS SELECT c.*, stage, team, priority, reason, next_action, sql_plus
+                  FROM customer_360 c JOIN decisions USING(lead_id)""")
+    db.execute("CREATE UNIQUE INDEX assigned ON routes(lead_id)")
+    if len(people) != len(tables["leads"]) or any(d["team"] not in TEAMS for d in decisions):
+        raise ValueError("Incomplete assignment")
+    for name, count in counts.items():
+        loaded = db.execute(f"SELECT count(*) FROM {name}").fetchone()[0]
+        if loaded + count["merged"] + count["rejected"] != count["raw"]:
+            raise ValueError(f"Unbalanced {name}")
+    if db.execute("SELECT sum(amount) FROM orders").fetchone()[0] != db.execute(
+            "SELECT sum(ltv) FROM routes WHERE first_order IS NOT NULL").fetchone()[0]:
+        raise ValueError("Revenue reconciliation failed")
+    snapshot(db, today, rules, folder)
+    print(f"routed={len(people)} as_of={today} version={rules['version']}")
+    issues = list(quality_issues(db))
+    export(out / "warnings.csv", ["lead_id", "record", "issue", "value"], issues)
+    profile = dict(as_of=today.isoformat(), version=rules["version"], counts=counts,
+                   warnings=Counter(i["issue"] for i in issues),
+                   passive_capped=sum(p["passive_raw"] > rules["passive_cap"] for p in people),
+                   teams=Counter(d["team"] for d in decisions))
+    (out / "quality.json").write_text(json.dumps(profile, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    write_queues(db, out)
+    export(out / "rejects.csv", columns["rejects"], tables["rejects"])
+    write_analytics(db, out)
+
+
+def write_queues(db, out):
+    for team in TEAMS:
+        result = db.execute("""SELECT lead_id, priority, stage, team, company, first_name, last_name,
+                   CASE WHEN stage!='Suppressed' THEN email END email,
+                   CASE WHEN stage!='Suppressed' THEN phone END phone,
+                   commercial_hold, next_action, reason, relationship, open_tickets, ticket_age,
+                   renewal_due, renewal_days, next_expiry, ltv, company_size, largest_deal, next_close,
+                   last_activity, last_demo, intent_points, passive_points, score, as_of, rule_version
+            FROM routes WHERE team=? ORDER BY priority,
+            CASE WHEN team='Service' THEN ticket_age END DESC,
+            CASE WHEN team='Renewals' THEN renewal_days END,
+            CASE WHEN stage='Opportunity' THEN next_close END,
+            CASE WHEN stage='SQL' THEN last_activity END DESC,
+            ltv DESC,score DESC,lead_id""", (team,))
+        export(out / (team.lower().replace(" ", "_") + ".csv"),
+               [c[0] for c in result.description], map(dict, result))
+
+
+def write_analytics(db, out):
+    sql = (ROOT / "sql/analytics.sql").read_text().split("-- Results")[0]
+    with (out / "analytics.txt").open("w", encoding="utf-8", newline="\n") as report:
+        for query in sql.strip().rstrip(";").split(";"):
+            result = db.execute(query)
+            print(" | ".join(c[0] for c in result.description), file=report)
+            for row in result:
+                print(" | ".join(map(str, row)), file=report)
+            print(file=report)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--as-of", type=date.fromisoformat, required=True)
-    run(parser.parse_args().as_of)
-
+    parser.add_argument("--rules", type=Path, default=ROOT / "rules.json")
+    parser.add_argument("--out", type=Path, default=ROOT / "output")
+    args = parser.parse_args()
+    run(args.as_of, out=args.out, rules=json.loads(args.rules.read_text(encoding="utf-8-sig")))
