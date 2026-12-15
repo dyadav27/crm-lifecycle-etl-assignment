@@ -1,6 +1,13 @@
 {
   "version": "2.0",
-  "weights": {"email_open": 2, "web_visit": 5, "form_submit": 20, "call": 15, "meeting": 35, "demo_request": 60},
+  "weights": {
+    "email_open": 2,
+    "web_visit": 5,
+    "form_submit": 20,
+    "call": 15,
+    "meeting": 35,
+    "demo_request": 60
+  },
   "passive_cap": 20,
   "window_days": 90,
   "mql": 25,
@@ -9,5 +16,55 @@
   "enterprise_amount": 50000,
   "renewal_days": 30,
   "urgent_days": 7,
-  "onboarding_days": 30
+  "onboarding_days": 30,
+  "policy": {
+    "Support escalation": {
+      "team": "Service",
+      "action": "Resolve urgent ticket before commercial contact"
+    },
+    "Renewal due": {
+      "team": "Renewals",
+      "action": "Review contract and confirm renewal plans"
+    },
+    "New customer": {
+      "team": "Onboarding",
+      "action": "Check setup and schedule onboarding"
+    },
+    "Active customer": {
+      "team": "Account Management",
+      "action": "Review adoption at next account check-in"
+    },
+    "Lapsed customer": {
+      "team": "Win-back",
+      "action": "Review lapse reason before win-back"
+    },
+    "Suppressed": {
+      "team": "Marketing Nurture",
+      "action": "Internal review only. Do not contact"
+    },
+    "Opportunity": {
+      "team": "Sales",
+      "action": "Confirm deal next step and closing date"
+    },
+    "SQL": {
+      "team": "Sales",
+      "action": "Review intent and arrange discovery"
+    },
+    "Lost": {
+      "team": "Reactivation",
+      "action": "Check loss reason before re-engagement"
+    },
+    "Dormant": {
+      "team": "Reactivation",
+      "action": "Review reactivation eligibility"
+    },
+    "MQL": {
+      "team": "Marketing Nurture",
+      "action": "Select follow-up based on recent activity"
+    },
+    "Subscriber": {
+      "team": "Marketing Nurture",
+      "action": "Check consent before introductory nurture"
+    }
+  }
 }

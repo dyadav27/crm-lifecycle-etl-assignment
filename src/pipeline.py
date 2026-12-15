@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 from .scoring_analysis import compare
 from .evaluation import evaluate, exceptions
-from .rules import RULES, TEAMS, classify, clean
+from .rules import RULES, TEAMS, classify, clean, validate_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -32,7 +32,7 @@ def extract(folder, today, rules):
         rows, seen = [], set()
         before = len(rejects)
         with (folder / f"{name}.csv").open(encoding="utf-8-sig", newline="") as file:
-            reader = csv.DictReader(file)
+            reader = csv.DictReader(file, strict=True)
             if reader.fieldnames != schema.split():
                 raise ValueError(f"Unexpected header in {name}")
             columns[name] = schema.split()
@@ -45,7 +45,7 @@ def extract(folder, today, rules):
             for raw in reader:
                 total += 1
                 try:
-                    row = clean(name, raw, today)
+                    row = clean(name, raw, today, rules)
                     if row[key] in seen:
                         raise ValueError(f"duplicate {key}")
                     if name != "leads":
@@ -134,6 +134,7 @@ def snapshot(db, today, rules, folder):
 
 
 def run(today, folder=ROOT / "data/raw", out=ROOT / "output", rules=RULES):
+    validate_rules(rules)
     out.mkdir(exist_ok=True, parents=True)
     tables, columns, counts = extract(folder, today, rules)
     if not tables["leads"]:

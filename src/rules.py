@@ -7,10 +7,50 @@ COUNTRIES = dict.fromkeys(["us", "usa", "united states"], "US")
 COUNTRIES.update({"india": "IN", "in": "IN", "uk": "GB", "united kingdom": "GB",
                   "germany": "DE", "uae": "AE"})
 RULES = json.loads((Path(__file__).resolve().parents[1] / "rules.json").read_text())
-WEIGHTS = RULES["weights"]
+
 TEAMS = ["Service", "Renewals", "Onboarding", "Account Management", "Win-back",
          "Enterprise Sales", "Inside Sales", "Marketing Nurture", "Reactivation"]
 
+NUMERIC = {"passive_cap", "window_days", "mql", "sql", "enterprise_size",
+           "enterprise_amount", "renewal_days", "urgent_days", "onboarding_days"}
+STAGES = {"Support escalation", "Renewal due", "New customer", "Active customer",
+          "Lapsed customer", "Suppressed", "Opportunity", "SQL", "Lost", "Dormant",
+          "MQL", "Subscriber"}
+
+
+def validate_rules(rules):
+    expected = NUMERIC | {"version", "weights", "policy"}
+    if not isinstance(rules, dict) or set(rules) != expected:
+        raise ValueError("Missing or unexpected rule settings")
+    if not isinstance(rules["version"], str) or not rules["version"].strip():
+        raise ValueError("Expected a nonempty version")
+    for key in NUMERIC:
+        if type(rules[key]) is not int or not 0 <= rules[key] <= 10**9:
+            raise ValueError(f"Invalid integer setting {key}")
+    if not (rules["passive_cap"] < rules["mql"] < rules["sql"]
+            and rules["urgent_days"] <= rules["renewal_days"]
+            and min(rules["window_days"], rules["enterprise_size"], rules["enterprise_amount"]) > 0):
+        raise ValueError("Inconsistent thresholds or windows")
+    weights = rules["weights"]
+    if not isinstance(weights, dict) or not weights:
+        raise ValueError("Missing activity weights")
+    for name, points in weights.items():
+        if (not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9_]*", name)
+                or type(points) is not int or not 0 <= points <= 10**9):
+            raise ValueError(f"Invalid weight for {name}")
+    policy = rules["policy"]
+    if not isinstance(policy, dict) or set(policy) != STAGES:
+        raise ValueError("Invalid routing stages")
+    fixed = {"Support escalation": "Service", "Renewal due": "Renewals",
+             "Suppressed": "Marketing Nurture"}
+    for stage, entry in policy.items():
+        if not isinstance(entry, dict) or set(entry) != {"team", "action"}:
+            raise ValueError(f"Invalid policy for {stage}")
+        allowed = ([fixed[stage]] if stage in fixed else
+                   [t for t in TEAMS if t not in ("Service", "Renewals")] + ["Sales"])
+        if (entry["team"] not in allowed or not isinstance(entry["action"], str)
+                or not entry["action"].strip()):
+            raise ValueError(f"Invalid owner or action for {stage}")
 
 
 def parse_date(value):
@@ -22,7 +62,7 @@ def parse_date(value):
     raise ValueError(f"invalid date {value}")
 
 
-def clean(table, raw, today):
+def clean(table, raw, today, rules=RULES):
     if None in raw or None in raw.values():
         raise ValueError("incorrect field count")
     row = {k: v.strip() for k, v in raw.items()}
@@ -63,7 +103,7 @@ def clean(table, raw, today):
         "lead_status": "New Working Qualified Converted Lost Disqualified".split(),
         "stage": ["Qualification", "Proposal", "Negotiation", "Closed Won", "Closed Lost"],
         "status": "Open Pending Escalated Closed".split(),
-        "severity": "Low Medium High".split(), "activity_type": WEIGHTS
+        "severity": "Low Medium High".split(), "activity_type": rules["weights"]
     }.items():
         if key in row:
             row[key] = row[key].lower() if key == "activity_type" else row[key].title()
@@ -72,46 +112,39 @@ def clean(table, raw, today):
     return row
 
 
-def route(status, size, score, idle, urgent, renewal, age, expired, deal, lost, rules=RULES):
+def select_stage(status, score, idle, urgent, renewal, age, expired, deal, lost, rules=RULES):
     if urgent:
-        return "Support escalation", "Service", 1, "Escalated or unresolved high severity ticket"
+        return "Support escalation", 1, "Escalated or unresolved high severity ticket"
     if renewal is not None and renewal <= rules["renewal_days"]:
-        return "Renewal due", "Renewals", 1 if renewal <= rules["urgent_days"] else 2, f"Contract ends in {renewal} days"
+        return "Renewal due", 1 if renewal <= rules["urgent_days"] else 2, f"Contract ends in {renewal} days"
     if age is not None:
         if age <= rules["onboarding_days"]:
-            return "New customer", "Onboarding", 2, f"First purchase {age} days ago"
-        return "Active customer", "Account Management", 3, "Active subscription"
+            return "New customer", 2, f"First purchase {age} days ago"
+        return "Active customer", 3, "Active subscription"
     if expired:
-        return "Lapsed customer", "Win-back", 2, "All contracts expired"
+        return "Lapsed customer", 2, "All contracts expired"
     if status == "Disqualified":
-        return "Suppressed", "Marketing Nurture", 4, "Review only - do not contact"
-    team = "Enterprise Sales" if (size or 0) >= rules["enterprise_size"] or deal >= rules["enterprise_amount"] else "Inside Sales"
+        return "Suppressed", 4, "Review only - do not contact"
     if deal >= 0:
-        return "Opportunity", team, 1, f"Open opportunity worth USD {deal}"
+        return "Opportunity", 1, f"Open opportunity worth USD {deal}"
     if score >= rules["sql"] or status == "Qualified":
-        return "SQL", team, 2, f"Score {score}, CRM status {status}"
+        return "SQL", 2, f"Score {score}, CRM status {status}"
     if lost or status == "Lost":
-        return "Lost", "Reactivation", 3, "Past loss without current sales qualification"
+        return "Lost", 3, "Past loss without current sales qualification"
     if idle >= rules["window_days"]:
-        return "Dormant", "Reactivation", 3, f"Inactive for {idle} days"
+        return "Dormant", 3, f"Inactive for {idle} days"
     if score >= rules["mql"]:
-        return "MQL", "Marketing Nurture", 2, f"Engagement score {score}"
-    return "Subscriber", "Marketing Nurture", 4, f"Engagement score {score}"
+        return "MQL", 2, f"Engagement score {score}"
+    return "Subscriber", 4, f"Engagement score {score}"
 
-ACTIONS = {
-    "Support escalation": "Resolve urgent ticket before commercial contact",
-    "Renewal due": "Review contract and confirm renewal plans",
-    "New customer": "Check setup and schedule onboarding",
-    "Active customer": "Review adoption at next account check-in",
-    "Lapsed customer": "Review lapse reason before win-back",
-    "Suppressed": "Internal review only. Do not contact",
-    "Opportunity": "Confirm deal next step and closing date",
-    "SQL": "Review intent and arrange discovery",
-    "Lost": "Check loss reason before re-engagement",
-    "Dormant": "Review reactivation eligibility",
-    "MQL": "Select follow-up based on recent activity",
-    "Subscriber": "Check consent before introductory nurture",
-}
+def route(status, size, score, idle, urgent, renewal, age, expired, deal, lost, rules=RULES):
+    stage, priority, reason = select_stage(status, score, idle, urgent, renewal,
+                                           age, expired, deal, lost, rules)
+    owner = rules["policy"][stage]["team"]
+    if owner == "Sales":
+        enterprise = (size or 0) >= rules["enterprise_size"] or deal >= rules["enterprise_amount"]
+        owner = "Enterprise Sales" if enterprise else "Inside Sales"
+    return stage, owner, priority, reason
 
 
 def classify(person, rules=RULES):
@@ -122,7 +155,7 @@ def classify(person, rules=RULES):
         status, person["company_size"], person["score"], person["idle"],
         person["urgent_since"], person["renewal_days"], person["age"], customer,
         deal if deal is not None else -1, person["lost"], rules)
-    action = ACTIONS[stage]
+    action = rules["policy"][stage]["action"]
     if stage == "Support escalation":
         reason += f" open {person['ticket_age']} days"
         if person["renewal_due"]:
