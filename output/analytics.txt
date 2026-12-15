@@ -1,0 +1,49 @@
+stage | leads
+Subscriber | 70
+SQL | 56
+Opportunity | 23
+Active customer | 20
+Lapsed customer | 15
+New customer | 15
+Suppressed | 11
+Dormant | 10
+Lost | 7
+Support escalation | 7
+Renewal due | 5
+MQL | 1
+
+team | priority | leads
+Account Management | 3 | 20
+Enterprise Sales | 1 | 8
+Enterprise Sales | 2 | 17
+Inside Sales | 1 | 15
+Inside Sales | 2 | 39
+Marketing Nurture | 2 | 1
+Marketing Nurture | 4 | 81
+Onboarding | 2 | 15
+Reactivation | 3 | 17
+Renewals | 1 | 5
+Service | 1 | 7
+Win-back | 2 | 15
+
+due_customers | renewal_ltv_usd
+7 | 166000
+
+source | qualified | total | pct_sql_plus
+Paid Search | 23 | 34 | 67.65
+Trade Show | 20 | 30 | 66.67
+Referral | 21 | 34 | 61.76
+Website | 23 | 40 | 57.5
+Webinar | 19 | 34 | 55.88
+Partner | 19 | 36 | 52.78
+Outbound | 16 | 32 | 50.0
+
+lead_id | company | ltv | unresolved_high
+L0118 | Pioneer Finance 91 | 120000 | 1
+L0139 | Apex Foods 36 | 60000 | 1
+L0175 | Summit Labs 79 | 60000 | 1
+L0228 | Apex Health 48 | 24000 | 1
+L0133 | Cedar Studio 72 | 12000 | 1
+L0037 | Pioneer Logistics 58 | 5000 | 1
+L0123 | North Finance 65 | 5000 | 1
+

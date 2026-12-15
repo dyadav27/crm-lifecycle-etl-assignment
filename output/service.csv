@@ -1,0 +1,8 @@
+lead_id,score,stage,team,priority,reason,ltv,renewal_days,sql_plus,first_name,last_name,email,phone,company
+L0118,15,Support escalation,Service,1,Escalated or unresolved high severity ticket,120000,359,1,Isha,Kapoor,isha.kapoor@pioneer-finance-91.example.com,,Pioneer Finance 91
+L0175,35,Support escalation,Service,1,Escalated or unresolved high severity ticket,60000,12,1,Nina,Mehta,nina.mehta@summit-labs-79.example.com,,Summit Labs 79
+L0139,22,Support escalation,Service,1,Escalated or unresolved high severity ticket,60000,29,1,Emma,Singh,emma.singh@apex-foods-36.example.com,+17855553148,Apex Foods 36
+L0228,7,Support escalation,Service,1,Escalated or unresolved high severity ticket,24000,,1,Hana,Khan,hana.khan@apex-health-48.example.com,,Apex Health 48
+L0133,17,Support escalation,Service,1,Escalated or unresolved high severity ticket,12000,,1,Rohan,Brown,rohan.brown@cedar-studio-72.example.com,,Cedar Studio 72
+L0037,40,Support escalation,Service,1,Escalated or unresolved high severity ticket,5000,,1,Kabir,Roy,kabir.roy@pioneer-logistics-58.example.com,,Pioneer Logistics 58
+L0123,2,Support escalation,Service,1,Escalated or unresolved high severity ticket,5000,35,1,Dev,Patel,dev.patel@north-finance-65.example.com,+919848901209,North Finance 65

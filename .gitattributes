@@ -1,0 +1,4 @@
+*.csv -text
+*.py text eol=lf
+*.sql text eol=lf
+*.md text eol=lf

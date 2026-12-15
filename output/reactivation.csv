@@ -1,0 +1,18 @@
+lead_id,score,stage,team,priority,reason,ltv,renewal_days,sql_plus,first_name,last_name,email,phone,company
+L0134,7,Lost,Reactivation,3,Past loss without current sales qualification,0,,0,Hana,Patel,hana.patel@bright-works-57.example.com,,Bright Works 57
+L0007,0,Dormant,Reactivation,3,Inactive for 257 days,0,,0,Nina,Fox,nina.fox@north-works-54.example.com,,North Works 54
+L0025,0,Lost,Reactivation,3,Past loss without current sales qualification,0,,0,Zara,Walker,zara.walker@zen-labs-30.example.com,,Zen Labs 30
+L0054,0,Dormant,Reactivation,3,Inactive for 265 days,0,,0,Emma,Kapoor,emma.kapoor@zen-works-95.example.com,,Zen Works 95
+L0061,0,Lost,Reactivation,3,Past loss without current sales qualification,0,,0,Emma,Singh,emma.singh@cedar-works-49.example.com,+18995559835,Cedar Works 49
+L0072,0,Lost,Reactivation,3,Past loss without current sales qualification,0,,0,Hana,Fox,hana.fox@summit-works-14.example.com,,Summit Works 14
+L0077,0,Dormant,Reactivation,3,Inactive for 215 days,0,,0,Omar,Das,omar.das@zen-logistics-46.example.com,,Zen Logistics 46
+L0110,0,Lost,Reactivation,3,Past loss without current sales qualification,0,,0,Maya,Garcia,maya.garcia@blue-logistics-89.example.com,+919865938669,Blue Logistics 89
+L0115,0,Dormant,Reactivation,3,Inactive for 355 days,0,,0,Sofia,Walker,sofia.walker@blue-health-52.example.com,+919814809280,Blue Health 52
+L0128,0,Dormant,Reactivation,3,Inactive for 323 days,0,,0,Ethan,Kapoor,ethan.kapoor@apex-foods-61.example.com,+919816232730,Apex Foods 61
+L0164,0,Dormant,Reactivation,3,Inactive for 193 days,0,,0,Olivia,Khan,olivia.khan@cedar-foods-42.example.com,+13835558433,Cedar Foods 42
+L0171,0,Dormant,Reactivation,3,Inactive for 276 days,0,,0,Maya,Kapoor,maya.kapoor@nova-mobility-93.example.com,+17485551306,Nova Mobility 93
+L0183,0,Lost,Reactivation,3,Past loss without current sales qualification,0,,0,Emma,Fox,emma.fox@nova-finance-35.example.com,,Nova Finance 35
+L0194,0,Dormant,Reactivation,3,Inactive for 136 days,0,,0,Zara,Roy,zara.roy@bright-mobility-1.example.com,+919815935671,Bright Mobility 1
+L0202,0,Dormant,Reactivation,3,Inactive for 269 days,0,,0,Emma,Costa,emma.costa@bright-mobility-77.example.com,,Bright Mobility 77
+L0221,0,Lost,Reactivation,3,Past loss without current sales qualification,0,,0,Noah,Rossi,noah.rossi@bright-mobility-42.example.com,,Bright Mobility 42
+L0237,0,Dormant,Reactivation,3,Inactive for 345 days,0,,0,Emma,Sharma,emma.sharma@summit-works-44.example.com,,Summit Works 44

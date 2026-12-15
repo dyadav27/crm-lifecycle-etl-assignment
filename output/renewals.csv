@@ -1,0 +1,6 @@
+lead_id,score,stage,team,priority,reason,ltv,renewal_days,sql_plus,first_name,last_name,email,phone,company
+L0093,50,Renewal due,Renewals,1,Contract ends in 7 days,12000,7,1,Kabir,Patel,kabir.patel@bright-mobility-56.example.com,,Bright Mobility 56
+L0138,50,Renewal due,Renewals,1,Contract ends in 8 days,12000,8,1,Hana,Sharma,hana.sharma@pioneer-logistics-62.example.com,,Pioneer Logistics 62
+L0121,22,Renewal due,Renewals,1,Contract ends in 7 days,12000,7,1,Omar,Singh,omar.singh@nova-retail-97.example.com,+919881202356,Nova Retail 97
+L0174,39,Renewal due,Renewals,1,Contract ends in 11 days,5000,11,1,Omar,Rossi,omar.rossi@bright-systems-74.example.com,,Bright Systems 74
+L0066,10,Renewal due,Renewals,1,Contract ends in 6 days,5000,6,1,Zara,Smith,zara.smith@bright-logistics-28.example.com,,Bright Logistics 28
