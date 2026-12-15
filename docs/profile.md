@@ -1,6 +1,6 @@
 # What the snapshot tells us
 
-As of 16 November 2026, 1,471 input rows reconcile to 1,428 retained business rows, 10 merged identities and 33 rejects. The 240 unique contacts include 62 purchasers, 47 with an active subscription and 15 whose contracts have all expired. Their 66 accepted orders total $2,760,000.
+As of 16 November 2026, 1,471 input rows reconcile to 1,428 retained business rows, 10 merged identities and 33 rejects. The 240 unique contacts include 62 purchasers, 44 with an active subscription and 18 whose contracts have all expired. Of the 18 former customers, 15 go to Win-back and three go to Service because urgent support takes precedence. Their 66 accepted orders total $2,760,000.
 
 ## Investigate dates before deleting history
 
