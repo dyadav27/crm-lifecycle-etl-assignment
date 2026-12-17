@@ -2,6 +2,25 @@
 
 Read [quality.json](../output/quality.json) alongside the [exception list](../output/exceptions.csv). A passing run can still need urgent human follow-up. The exception list is a subset of rejects, never a second assignment for a customer.
 
+## What the sales queue means
+
+On 16 November 2026, 26 of 56 SQL leads were already Qualified in the CRM. The other 30
+qualified through scoring alone (21 Working and 9 New). Nine of those 30 scored exactly
+60. Review those nine first when assessing the threshold. Compare later sales acceptance
+and opportunity creation by source status before changing it. This snapshot cannot
+establish a conversion lift.
+
+```sql
+SELECT lead_status, count(*) AS sql_leads, sum(score = 60) AS at_baseline_cutoff
+FROM routes WHERE stage = 'SQL' GROUP BY lead_status;
+```
+
+## References used in the follow-up review
+
+- [HubSpot lifecycle stages](https://knowledge.hubspot.com/records/use-lifecycle-stages) distinguish lifecycle stage from lead status. Here SQL means ready for sales review. The 70 Subscriber rows indicate low engagement. Verify consent separately before marketing outreach.
+- [Kimball on grain](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/) informs the reconciliation unit. Aggregate accepted orders per canonical lead before comparing spend. A lead with no orders contributes zero.
+- [dbt data tests](https://docs.getdbt.com/docs/build/data-tests) inspired the failing-row checks implemented in Python and SQLite. Publication stops on a mismatched lead's spend, team, stage or priority, even when totals balance. This checks export fidelity. Business scenarios separately test the routing rules.
+
 ## Acceptance checks for 16 November 2026
 
 | Measure | Observed | Release rule |

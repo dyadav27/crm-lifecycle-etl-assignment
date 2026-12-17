@@ -6,6 +6,7 @@ from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 
+from src.evaluation import evaluate
 from src.pipeline import run
 from src.publication import current
 from src.rules import RULES, clean, route
@@ -42,6 +43,26 @@ class WarehouseTests(unittest.TestCase):
         self.out = run(DAY, out=self.root)
         self.db = sqlite3.connect(self.out / "crm.db")
         self.addCleanup(self.db.close)
+
+    def check_queue_corruption(self, field, error):
+        path = self.out / "renewals.csv"
+        with path.open(encoding="utf-8", newline="") as file:
+            rows = list(csv.DictReader(file))
+        first = rows[0]
+        other = next(row for row in rows if row[field] != first[field])
+        first[field], other[field] = other[field], first[field]
+        with path.open("w", encoding="utf-8", newline="") as file:
+            writer = csv.DictWriter(file, fieldnames=list(first))
+            writer.writeheader()
+            writer.writerows(rows)
+        with self.assertRaisesRegex(ValueError, error):
+            evaluate(self.db, self.out, DAY, RULES, {})
+
+    def test_swapped_spend_preserves_total_but_fails_validation(self):
+        self.check_queue_corruption("ltv", "Queue spend mismatch")
+
+    def test_swapped_priorities_fail_validation(self):
+        self.check_queue_corruption("priority", "Queue routing mismatch")
 
     def test_service_overlap(self):
         result = self.db.execute("""SELECT count(*), sum(ltv),sum(commercial_hold)

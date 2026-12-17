@@ -61,6 +61,18 @@ def evaluate(db, out, today, rules, counts):
     spend = db.execute("SELECT coalesce(sum(amount),0) FROM orders").fetchone()[0]
     if sum(int(r["ltv"]) for r in queues.values()) != spend:
         raise ValueError("Queue lifetime spend mismatch")
+    # A balanced total can hide spend attributed to the wrong person.
+    for key, stage, team, priority, amount in db.execute("""
+            SELECT l.lead_id, r.stage, r.team, r.priority, coalesce(o.spend, 0)
+            FROM leads l
+            LEFT JOIN routes r USING (lead_id)
+            LEFT JOIN (SELECT lead_id, sum(amount) AS spend FROM orders GROUP BY lead_id) o
+                USING (lead_id)"""):
+        row = queues[key]
+        if int(row["ltv"]) != amount:
+            raise ValueError(f"Queue spend mismatch for {key}")
+        if (row["stage"], row["team"], row["priority"]) != (stage, team, str(priority)):
+            raise ValueError(f"Queue routing mismatch for {key}")
     sales = [r for r in queues.values() if r["team"] in ("Enterprise Sales", "Inside Sales")]
     return dict(accepted_people=len(leads), unique_assignments=len(queues),
                 matched_urgent_people=len(urgent), service_owners=len(service),
